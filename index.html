@@ -176,6 +176,8 @@
     background:var(--mint-pale);color:var(--mint-deep);border:1.5px solid var(--mint);
   }
   .trust .tick svg{width:13px;height:13px}
+  .maker-note{margin-top:18px;color:var(--ink-soft);font-size:.98rem;max-width:33rem}
+  .maker-note strong{color:var(--choco)}
 
   .hero-art{position:relative;max-width:470px;width:100%;margin:0 auto}
   .hero-art .frame{
@@ -491,6 +493,23 @@
     .stamp{right:10px;bottom:58px}
   }
 </style>
+<script>
+/* Contador de visitas — GoatCounter (leve, sem cookies de rastreamento).
+   PARA ATIVAR: crie a conta gratuita em goatcounter.com, escolha o código
+   do site e preencha a linha abaixo com esse código (só o código, sem senha).
+   Exemplo de formato: var codigoGoatCounter = "pedidinho";
+   Enquanto estiver vazio, nenhum contador é carregado. */
+(function () {
+  var codigoGoatCounter = "pedidinho";
+  if (!/^[a-z0-9][a-z0-9-]*$/i.test(codigoGoatCounter)) return;
+  if (navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
+  var script = document.createElement("script");
+  script.async = true;
+  script.src = "https://gc.zgo.at/count.js";
+  script.setAttribute("data-goatcounter", "https://" + codigoGoatCounter + ".goatcounter.com/count");
+  document.head.appendChild(script);
+})();
+</script>
 </head>
 <body>
 
@@ -526,11 +545,11 @@
       <div>
         <span class="badge">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.7-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.3 5c3.4 0 5.3 3.6 3.7 6.7C19.5 16.3 12 21 12 21Z" transform="scale(.92) translate(1 0)"/></svg>
-          Turma fundadora aberta para boleiras
+          Turma fundadora abrindo em 23/12/2026
         </span>
         <h1>Um linkzinho que organiza <span class="script">cada encomenda</span> da sua confeitaria</h1>
         <svg class="swash" viewBox="0 0 320 22" fill="none" aria-hidden="true"><path d="M4 15C70 4 150 20 220 10c40-6 72-4 96 2" stroke="#adebdf" stroke-width="7" stroke-linecap="round"/><path d="M4 15C70 4 150 20 220 10c40-6 72-4 96 2" stroke="#1d8a73" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 9"/></svg>
-        <p class="lede" style="margin-top:16px">O <strong>Pedidinho</strong> é um <strong>link de pedidos guiado</strong> para boleiras e confeiteiras divulgarem no <strong>WhatsApp</strong> e no <strong>Instagram</strong>. A cliente monta a encomenda pelo celular, vê o <strong>valor estimado</strong> e o <strong>sinal</strong>, paga o sinal no <strong>Pix direto para a boleira</strong> — e a <strong>data fica reservada após a conferência</strong> do pagamento.</p>
+        <p class="lede" style="margin-top:16px">O <strong>Pedidinho</strong> é um <strong>link de pedidos guiado</strong> para boleiras e confeiteiras divulgarem no <strong>WhatsApp</strong> e no <strong>Instagram</strong>. A cliente monta a encomenda pelo celular, vê o <strong>valor estimado</strong> e o <strong>sinal</strong>, paga o sinal no <strong>Pix direto para a boleira</strong> — e a <strong>data fica reservada após a conferência</strong> do pagamento. Nesta primeira fase, é <strong>só um link guiado</strong>: <strong>não é robô e não mexe no número de WhatsApp da boleira</strong>.</p>
         <div class="hero-ctas">
           <a class="btn btn-pink" href="#plano">Ver o plano da turma fundadora
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
@@ -541,7 +560,9 @@
           <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Sinal no Pix direto para a boleira</li>
           <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Data reservada após a conferência</li>
           <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Ficha da encomenda organizadinha</li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>Não é robô no seu WhatsApp</li>
         </ul>
+        <p class="maker-note">Quem faz o Pedidinho é a <strong>Papelossauro</strong>, papelaria personalizada de festas que vive a correria das encomendas personalizadas. A ideia nasceu dessa rotina: transformar papel — e agora também o link de pedidos — em afeto e organização para quem faz a festa acontecer.</p>
       </div>
 
       <figure class="hero-art" style="margin:0 auto">
@@ -589,7 +610,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg>
         </div>
         <h3>Divulgue seu link</h3>
-        <p>A boleira coloca o link de pedidos na bio do <strong>Instagram</strong>, no status e nas conversas do <strong>WhatsApp</strong> — onde as clientes já procuram.</p>
+        <p>A boleira coloca o link de pedidos na bio do <strong>Instagram</strong>, no status e nas conversas do <strong>WhatsApp</strong> — onde as clientes já procuram. <strong>Não é robô e não mexe no número dela</strong>: nesta fase, é só um link guiado para divulgar.</p>
       </article>
       <article class="step">
         <span class="num" aria-hidden="true">dois</span>
@@ -630,7 +651,7 @@
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.7-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.3 5c3.4 0 5.3 3.6 3.7 6.7C19.5 16.3 12 21 12 21Z" transform="scale(.92) translate(1 0)"/></svg>
         </h3>
         <ul>
-          <li><span>Bolo</span><span>Aniversário · 2 kg</span></li>
+          <li><span>Bolo</span><span>Aniversário · 20 fatias</span></li>
           <li><span>Massa e recheio</span><span>Chocolate · brigadeiro</span></li>
           <li><span>Tema</span><span>Dinu fofo</span></li>
           <li><span>Data</span><span>Sábado, à tarde</span></li>
@@ -638,7 +659,7 @@
           <li class="total"><span>Valor estimado</span><span>com sinal calculado</span></li>
         </ul>
         <span class="stamp" aria-hidden="true">organizada</span>
-        <p class="hint">Exemplo ilustrativo — os itens e valores são os da lojinha de cada boleira.</p>
+        <p class="hint">Exemplo ilustrativo — os itens e valores são os da lojinha de cada boleira, com tamanho em fatias ou em kg, conforme a preferência dela.</p>
       </div>
     </div>
   </section>
@@ -646,24 +667,27 @@
   <section id="plano">
     <div class="sec-head center">
       <h2>Plano da <span class="script">turma fundadora</span></h2>
-      <p>Para as primeiras boleiras entrarem com a lojinha montada junto, sem mensalidade escondida.</p>
+      <p>Para as primeiras boleiras entrarem com a lojinha montada junto, sem mensalidade escondida. A turma fundadora abre em <strong>23/12/2026</strong> e a entrada é combinada pelo contato enquanto o checkout é liberado.</p>
     </div>
     <div class="plan">
       <div class="plan-main">
-        <span class="tag">Turma fundadora</span>
+        <span class="tag">Turma fundadora · abre 23/12/2026</span>
         <p class="price">R$ 99 <span class="script">por 3 meses</span></p>
         <p class="once">Pagamento único, uma vez só — via Pix.</p>
-        <p>O valor cobre os <strong>3 primeiros meses</strong> do Pedidinho e já inclui a <strong>montagem da lojinha</strong>. Depois desse período, continuar é uma escolha: a renovação é opcional, por <strong>R$ 39,90/mês</strong>, e nada é cobrado sem aceite.</p>
+        <p>O valor cobre os <strong>3 primeiros meses</strong> do Pedidinho, que <strong>começam na entrega da lojinha pronta para uso</strong>, e já inclui a <strong>montagem da lojinha</strong>. Depois desse período, continuar é uma escolha: a renovação é opcional, por <strong>R$ 39,90/mês</strong>, e nada é cobrado sem aceite.</p>
         <div class="hero-ctas">
-          <a class="btn btn-pink" href="mailto:papelariapapelossauro@gmail.com?subject=Quero%20entrar%20na%20turma%20fundadora%20do%20Pedidinho&amp;body=Oi%2C%20Papelossauro!%20Quero%20entrar%20na%20turma%20fundadora%20do%20Pedidinho%20(R%24%2099%20por%203%20meses).%0A%0ANome%20da%20lojinha%3A%0ACidade%3A%0AInstagram%20da%20lojinha%3A%0AWhatsApp%20para%20contato%3A%0A%0AObrigada!">Quero entrar na turma fundadora
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          <a class="btn btn-pink" href="https://ig.me/m/papelossauro" target="_blank" rel="noopener">Chamar no Direct @papelossauro
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="mailto:papelariapapelossauro@gmail.com?subject=Quero%20entrar%20na%20turma%20fundadora%20do%20Pedidinho&amp;body=Oi%2C%20Papelossauro!%20Quero%20entrar%20na%20turma%20fundadora%20do%20Pedidinho%20(R%24%2099%20por%203%20meses).%0A%0ANome%20da%20lojinha%3A%0ACidade%3A%0AInstagram%20da%20lojinha%3A%0AWhatsApp%20para%20contato%3A%0A%0AObrigada!">Quero entrar por e-mail
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
           </a>
           <button class="btn btn-ghost copy-email" type="button" data-email="papelariapapelossauro@gmail.com" aria-live="polite">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg>
             <span class="copy-label">Copiar e-mail</span>
           </button>
         </div>
-        <p class="plan-foot">A entrada é combinada pelo contato, com configuração assistida da lojinha. O botão já abre o e-mail preenchido; se preferir, copie o endereço e escreva do seu jeito.</p>
+        <p class="plan-foot">A turma fundadora abre em <strong>23/12/2026</strong>. Por enquanto, a entrada é combinada pelo contato — Direct do Instagram ou e-mail — enquanto o checkout é liberado, sem cobrança antes disso. O botão de e-mail já abre a mensagem preenchida; se preferir, copie o endereço e escreva do seu jeito.</p>
       </div>
       <div class="plan-side">
         <div class="guarantee" aria-label="Garantia de 7 dias">
@@ -671,11 +695,11 @@
         </div>
         <h3>O que está <span class="script">incluído</span></h3>
         <ul>
-          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Lojinha montada e personalizada</strong> — cardápio, tamanhos, recheios e regras da boleira configurados junto.</span></li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Lojinha montada e personalizada</strong> — cardápio, tamanhos (em fatias ou kg, como ela preferir), recheios e regras configurados junto, em <strong>até 3 dias úteis</strong> após o envio completo das informações.</span></li>
           <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Link de pedidos guiado</strong> para divulgar no WhatsApp e no Instagram.</span></li>
           <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Valor estimado e sinal</strong> calculados na tela da cliente, com sinal no Pix direto para a boleira.</span></li>
-          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Garantia de 7 dias</strong> a partir da compra: se não fizer sentido, o valor pago é devolvido.</span></li>
-          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Bônus:</strong> kit de divulgação para apresentar o link às clientes, liberado após o período de garantia.</span></li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Garantia de 7 dias</strong> contando da <strong>entrega da lojinha pronta para uso</strong>: se não fizer sentido, o valor pago é devolvido.</span></li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Bônus:</strong> kit de divulgação liberado após o período de garantia, com <strong>modelos de stories/status, legendas prontinhas e um textinho para apresentar o link às clientes</strong>.</span></li>
           <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Renovação opcional</strong> de R$ 39,90/mês após os 3 meses, sem cobrança surpresa.</span></li>
         </ul>
       </div>
@@ -690,7 +714,7 @@
     <div class="faq">
       <details>
         <summary>Em quanto tempo minha lojinha fica pronta?</summary>
-        <p>A montagem é <strong>assistida</strong>: o prazo é combinado na entrada, a partir do envio das informações da lojinha. Assim que cardápio, tamanhos, recheios e regras chegam, a configuração começa — e você confere tudo antes de divulgar o link para as clientes.</p>
+        <p>A montagem é <strong>assistida</strong> e fica pronta em <strong>até 3 dias úteis</strong> depois que chegam completos cardápio, preços, regras e a chave Pix do sinal. Você confere tudo antes de divulgar o link para as clientes — e é na <strong>entrega da lojinha pronta para uso</strong> que começam a contar os <strong>3 meses</strong> do plano e os <strong>7 dias de garantia</strong>.</p>
       </details>
       <details>
         <summary>O que eu preciso enviar para montar?</summary>
@@ -698,15 +722,23 @@
       </details>
       <details>
         <summary>Como pago a turma fundadora?</summary>
-        <p>São <strong>R$ 99 uma única vez</strong> pelos 3 primeiros meses, pagos no Pix pelo checkout da <strong>AbacatePay</strong>, nossa processadora de pagamentos. A entrada é combinada pelo contato — é só tocar em “Quero entrar na turma fundadora” aqui na página.</p>
+        <p>São <strong>R$ 99 uma única vez</strong> pelos 3 primeiros meses, pagos no Pix pelo checkout da <strong>AbacatePay</strong>, nossa processadora de pagamentos. A turma fundadora abre em <strong>23/12/2026</strong> e, enquanto o checkout é liberado, a entrada é combinada pelo contato — Direct do Instagram <strong>@papelossauro</strong> ou e-mail — sem cobrança antes disso.</p>
       </details>
       <details>
         <summary>Como peço reembolso na garantia?</summary>
-        <p>Dentro dos <strong>7 dias de garantia</strong> a partir da compra, é só escrever para <a href="mailto:papelariapapelossauro@gmail.com?subject=Reembolso%20da%20garantia%20do%20Pedidinho">papelariapapelossauro@gmail.com</a> com seu nome e a data da compra. O valor pago é devolvido, sem precisar justificar.</p>
+        <p>Dentro dos <strong>7 dias de garantia</strong>, que contam da <strong>entrega da lojinha pronta para uso</strong>, é só escrever para <a href="mailto:papelariapapelossauro@gmail.com?subject=Reembolso%20da%20garantia%20do%20Pedidinho">papelariapapelossauro@gmail.com</a> com seu nome e a data da entrega. O valor pago é devolvido em <strong>até 7 dias corridos</strong> após a confirmação do pedido de reembolso, pelo mesmo meio de pagamento quando possível, sem precisar justificar.</p>
       </details>
       <details>
         <summary>E se eu não quiser renovar depois dos 3 meses?</summary>
         <p>Nada é cobrado sem o seu aceite: a renovação é <strong>opcional, por R$ 39,90/mês</strong>. Se não renovar, o acesso ao Pedidinho termina ao fim dos 3 meses e o link deixa de receber pedidos novos. As encomendas já reservadas seguem combinadas direto entre você e suas clientes.</p>
+      </details>
+      <details>
+        <summary>É um robô no meu WhatsApp?</summary>
+        <p>Não. <strong>Não é robô e não mexe no seu número de WhatsApp.</strong> Nesta primeira fase, o Pedidinho é só um <strong>link guiado</strong> para você divulgar na bio, no status e nas conversas — suas clientes montam a encomenda pelo link e as fotos de referência continuam combinadas pelo WhatsApp, como já funciona hoje.</p>
+      </details>
+      <details>
+        <summary>O que vem no kit de divulgação?</summary>
+        <p>Depois do período de garantia, você recebe um kit para apresentar o link às clientes: <strong>modelos de stories/status, legendas prontinhas e um textinho de apresentação</strong> para usar no Instagram e no WhatsApp.</p>
       </details>
       <details>
         <summary>O sinal da cliente passa pelo Pedidinho?</summary>
@@ -718,9 +750,13 @@
   <section id="contato">
     <div class="contact">
       <h2>Falar com a <span class="script">Papelossauro</span></h2>
-      <p>Dúvidas sobre o Pedidinho, a turma fundadora ou a montagem da lojinha? O contato é pelo e-mail ou pelo Instagram:</p>
+      <p>Dúvidas sobre o Pedidinho, a turma fundadora ou a montagem da lojinha? Chama no <strong>Direct do Instagram @papelossauro</strong> ou escreve por e-mail:</p>
       <div class="hero-ctas">
-        <a class="btn btn-pink" href="mailto:papelariapapelossauro@gmail.com?subject=D%C3%BAvida%20sobre%20o%20Pedidinho&amp;body=Oi%2C%20Papelossauro!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Pedidinho%3A%0A%0A">
+        <a class="btn btn-pink" href="https://ig.me/m/papelossauro" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+          Chamar no Direct @papelossauro
+        </a>
+        <a class="btn btn-ghost" href="mailto:papelariapapelossauro@gmail.com?subject=D%C3%BAvida%20sobre%20o%20Pedidinho&amp;body=Oi%2C%20Papelossauro!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Pedidinho%3A%0A%0A">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
           Enviar e-mail
         </a>
@@ -728,10 +764,6 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg>
             <span class="copy-label">Copiar e-mail</span>
           </button>
-        <a class="btn btn-ghost" href="https://www.instagram.com/papelossauro/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
-          Instagram @papelossauro
-        </a>
       </div>
       <p class="addr"><a href="mailto:papelariapapelossauro@gmail.com">papelariapapelossauro@gmail.com</a> · <a href="https://www.instagram.com/papelossauro/" target="_blank" rel="noopener">@papelossauro</a></p>
     </div>
@@ -743,9 +775,9 @@
       <p class="updated">Última atualização: 22 de dezembro de 2026</p>
       <ol>
         <li>O Pedidinho é um software de pedidos guiados para boleiras e pequenos negócios de festas, de responsabilidade da <strong>Papelossauro</strong>, CNPJ <strong>69.822.730/0001-74</strong>.</li>
-        <li>O plano da turma fundadora custa <strong>R$ 99 por 3 meses</strong>, em pagamento único via Pix processado pela <strong>AbacatePay</strong>, e inclui a montagem e a personalização da lojinha de pedidos.</li>
-        <li>Há <strong>7 dias de garantia</strong> a partir da compra: se o Pedidinho não fizer sentido para a boleira, o valor pago é devolvido. O reembolso é pedido pelo e-mail de contato dentro desse prazo, informando nome e data da compra. O bônus kit de divulgação é liberado após esse período de garantia.</li>
-        <li>A montagem da lojinha é assistida e o prazo é combinado na entrada, a partir do envio das informações (cardápio, preços, regras e chave Pix do sinal). Cabe à boleira conferir cardápio, preços e regras configurados antes de divulgar o link.</li>
+        <li>O plano da turma fundadora custa <strong>R$ 99 por 3 meses</strong>, em pagamento único via Pix processado pela <strong>AbacatePay</strong>, e inclui a montagem e a personalização da lojinha de pedidos. A turma fundadora abre em <strong>23/12/2026</strong>; enquanto o checkout é liberado, a entrada é combinada pelo contato (Direct do Instagram @papelossauro ou e-mail), sem cobrança antes da liberação. Nesta primeira fase, o Pedidinho é um <strong>link de pedidos guiado</strong>: não é robô e não acessa nem altera o número de WhatsApp da boleira.</li>
+        <li>Há <strong>7 dias de garantia</strong> contando da <strong>entrega da lojinha pronta para uso</strong>: se o Pedidinho não fizer sentido para a boleira, o valor pago é devolvido. O reembolso é pedido pelo e-mail de contato dentro desse prazo, informando nome e data da entrega, e é pago em <strong>até 7 dias corridos</strong> após a confirmação do pedido, pelo mesmo meio de pagamento quando possível. Após o período de garantia, é liberado o bônus <strong>kit de divulgação</strong>, com modelos de stories/status, legendas prontinhas e um textinho para apresentar o link às clientes.</li>
+        <li>A montagem da lojinha é assistida e entregue em <strong>até 3 dias úteis</strong> após o recebimento completo das informações (cardápio, preços, regras e chave Pix do sinal). Os <strong>3 meses</strong> do plano e os <strong>7 dias de garantia</strong> começam a contar na entrega da lojinha pronta para uso. Cabe à boleira conferir cardápio, preços e regras configurados antes de divulgar o link.</li>
         <li>Depois dos 3 meses, a renovação é <strong>opcional, por R$ 39,90/mês</strong>. Nada é cobrado sem aceite prévio; sem renovação, o acesso termina ao fim do período contratado e o link deixa de receber pedidos novos.</li>
         <li>O Pedidinho organiza os pedidos; a produção, a entrega e o atendimento das encomendas são responsabilidade da boleira.</li>
         <li>O sinal das encomendas é pago pela cliente final <strong>direto para a boleira</strong>, pelo meio que ela indicar (Pix). A data só é reservada depois que a boleira confere o pagamento.</li>
@@ -760,7 +792,9 @@
       <p class="updated">Última atualização: 22 de dezembro de 2026</p>
       <ol>
         <li>São coletados apenas os dados necessários para montar e organizar pedidos: nome, contato e detalhes da encomenda.</li>
-        <li>Dados pessoais <strong>não são vendidos</strong>. O compartilhamento acontece apenas com os serviços necessários para o Pedidinho funcionar: a <strong>AbacatePay</strong>, que processa o pagamento do plano e trata os dados de pagamento segundo a política dela, e os serviços de hospedagem da página e da lojinha.</li>
+        <li>Dados pessoais <strong>não são vendidos</strong>. O compartilhamento acontece apenas com os serviços necessários para o Pedidinho funcionar: a <strong>AbacatePay</strong>, que processa o pagamento do plano e trata os dados de pagamento segundo a política dela, os serviços de hospedagem da página e da lojinha e, quando ativado, o contador de visitas descrito abaixo.</li>
+        <li>Para contar visitas a esta página de forma leve e agregada, ela está preparada para usar o <strong>GoatCounter</strong>, um contador sem cookies de rastreamento e sem identificar visitantes. Quando ativado, ele recebe apenas dados técnicos da visita (página acessada, origem do acesso, navegador e país aproximado) para gerar estatísticas de visitação, sem venda de dados e sem uso para publicidade.</li>
+        <li>Quando uma encomenda envolve <strong>nome ou idade de criança</strong> (por exemplo, para o tema ou o topo do bolo), coletamos só o necessário para produzir o pedido, sem usar essa informação para nenhuma outra finalidade. É possível pedir a exclusão pelo contato abaixo.</li>
         <li>Os dados são guardados enquanto a lojinha estiver ativa e pelo tempo necessário para organizar os pedidos e cumprir obrigações legais. Encerrado esse período, ou a pedido da pessoa titular, os dados são excluídos, salvo o que a lei obrigar a guardar.</li>
         <li>O e-mail enviado para o contato é usado apenas para responder à mensagem e combinar a entrada, a montagem e o suporte da lojinha.</li>
         <li>Fotos de referência das encomendas são combinadas pelo WhatsApp, sem armazenamento de arquivos no Pedidinho nesta fase.</li>
