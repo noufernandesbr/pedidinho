@@ -49,7 +49,6 @@
   html{scroll-behavior:smooth}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .selo svg.ring{animation:none}
   }
   body{
     margin:0;background:var(--cream);color:var(--choco);
@@ -91,6 +90,8 @@
   .topnav a:hover{color:var(--pink-deep);text-decoration:underline;text-underline-offset:4px}
   .topnav a.nav-cta{background:var(--choco-2);color:var(--cream);padding:10px 19px;margin-left:8px;border-radius:999px}
   .topnav a.nav-cta:hover{background:var(--choco);color:#fff;text-decoration:none}
+  .topnav a.nav-demo{background:var(--pink-pale);color:var(--pink-deep);border:1.5px solid var(--pink-soft);border-radius:999px;padding:8px 15px;margin-left:6px}
+  .topnav a.nav-demo:hover{background:var(--pink-soft);color:var(--pink-darker);text-decoration:none}
 
   /* hero */
   .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:34px 0 58px}
@@ -114,6 +115,11 @@
   .btn-ghost:hover{border-color:var(--pink-soft);color:var(--pink-deep)}
   .hero .facts{margin-top:22px;color:var(--ink-mute);font-weight:800;font-size:.95rem;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center}
   .hero .facts .sep{color:var(--pink)}
+  .stage-note{
+    margin-top:20px;background:var(--mint-pale);border:1.5px dashed var(--mint-deep);
+    border-radius:16px;padding:14px 16px;color:#274e45;font-size:.98rem;max-width:32rem;
+  }
+  .stage-note strong{color:var(--choco)}
   .hero>*,.ficha>*,.plan>*,.maker>*,.contact>*,.steps>*{min-width:0}
   .hero-art{position:relative;max-width:410px;width:100%;margin:0 auto}
   .hero-art .frame{
@@ -127,12 +133,11 @@
     background:var(--pink-deep);color:#fff;display:grid;place-items:center;
     box-shadow:0 0 0 6px var(--cream);
   }
-  .selo svg.ring{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);animation:spin 40s linear infinite}
+  .selo svg.ring{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px)}
   .selo svg.ring text{font-family:"Nunito",sans-serif;font-weight:900;font-size:8.4px;letter-spacing:1.8px;fill:#fff;text-transform:uppercase}
   .selo .center{display:grid;place-items:center;text-align:center}
   .selo .center svg{width:30px;height:30px}
   .selo .center span{font-family:"Great Vibes",cursive;font-size:1.05rem;line-height:1;margin-top:2px;max-width:76px}
-  @keyframes spin{to{transform:rotate(360deg)}}
 
   .wave{display:block;width:100%;height:26px}
 
@@ -219,11 +224,26 @@
   .phone-screen .group{font-weight:900;color:var(--choco-2);font-size:.92rem;margin:16px 0 9px}
   .phone-screen .group:first-of-type{margin-top:0}
   .opts{display:flex;flex-wrap:wrap;gap:8px}
-  .opts span{
-    font-weight:800;font-size:.93rem;padding:8px 14px;border-radius:999px;
-    border:1.5px solid var(--line);background:var(--paper);color:var(--ink-soft);
+  .opts button{
+    font:inherit;font-weight:800;font-size:.93rem;padding:8px 14px;min-height:44px;border-radius:999px;
+    border:1.5px solid var(--line);background:var(--paper);color:var(--ink-soft);cursor:pointer;
   }
-  .opts span.sel{background:var(--pink-pale);border-color:var(--pink);color:var(--pink-deep)}
+  .opts button:hover{border-color:var(--pink-soft);color:var(--pink-deep)}
+  .opts button[aria-pressed="true"]{background:var(--pink-pale);border-color:var(--pink);color:var(--pink-deep)}
+  .opts button:focus-visible,.demo-continue:focus-visible{outline:3px solid var(--mint-deep);outline-offset:3px}
+  .demo-panels{min-height:332px}
+  .live-summary{
+    margin-top:18px;background:var(--pink-pale);border:1.5px solid var(--pink-soft);
+    border-radius:16px;padding:13px 16px;display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;
+  }
+  .live-summary .lab{display:block;font-weight:800;color:var(--ink-mute);font-size:.82rem}
+  .live-summary .val{font-weight:900;color:var(--pink-deep);font-size:1.18rem}
+  .demo-continue{
+    width:100%;margin-top:14px;min-height:50px;border-radius:999px;cursor:pointer;
+    border:2px solid var(--pink-deep);background:var(--pink-deep);color:#fff;
+    font:inherit;font-weight:900;font-size:1rem;
+  }
+  .demo-continue:hover{background:var(--pink-darker);border-color:var(--pink-darker)}
   .phone-screen .row{
     display:flex;justify-content:space-between;gap:16px;padding:11px 0;
     border-bottom:2px dashed #f3d7c4;font-size:.98rem;
@@ -379,11 +399,17 @@
     .brand .mark{width:42px;height:42px}
     .brand .mark svg{width:22px;height:22px}
     .brand .name{font-size:1.5rem}
-    .topnav{width:100%;gap:0}
-    .topnav a{padding:9px 9px;font-size:.9rem;min-height:44px}
-    .topnav a.nav-cta{margin-left:auto;padding:9px 15px}
-    .hero{padding-top:22px;gap:48px}
-    .hero h1{font-size:2.55rem}
+    .topnav{width:100%;gap:8px}
+    .topnav a{display:none}
+    .topnav a.nav-demo,.topnav a.nav-cta{
+      display:inline-flex;flex:1;justify-content:center;margin-left:0;
+      padding:9px 12px;font-size:.92rem;min-height:46px;
+    }
+    .hero{padding-top:16px;gap:44px}
+    .hero h1{font-size:2.4rem;margin:12px 0}
+    .ctas{margin-top:20px}
+    .hero .facts{margin-top:16px}
+    .stage-note{margin-top:16px}
     .hero .lede{font-size:1.05rem}
     .ctas .btn{flex:1 1 140px;padding:13px 16px}
     .contact .ctas .btn{flex:none}
@@ -432,6 +458,7 @@
     </a>
     <nav class="topnav" aria-label="Navegação da página">
       <a href="#como-funciona">Como funciona</a>
+      <a class="nav-demo" href="#demonstracao">Demonstração</a>
       <a href="#plano">Plano</a>
       <a href="#duvidas">Dúvidas</a>
       <a href="#contato">Contato</a>
@@ -445,12 +472,15 @@
       <h1>Um link de <span class="script">pedidos</span> para boleiras</h1>
       <p class="lede">Você divulga o link no Instagram e no WhatsApp. A cliente escolhe tamanho, massa, recheio, tema e data, vê o valor estimado e paga o sinal no <strong>Pix direto para você</strong>. A data fica reservada depois da sua conferência.</p>
       <div class="ctas">
-        <a class="btn btn-pink" href="#plano">Ver o plano
+        <a class="btn btn-pink" href="#demonstracao">Ver a demonstração
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
         </a>
-        <a class="btn btn-ghost" href="#demonstracao">Ver a demonstração</a>
+        <a class="btn btn-ghost" href="#plano">Ver o plano · R$ 99</a>
       </div>
       <p class="facts"><span>R$ 99 por 3 meses</span><span class="sep" aria-hidden="true">·</span><span>montagem incluída</span><span class="sep" aria-hidden="true">·</span><span>garantia de 7 dias da entrega</span></p>
+      <div class="stage-note" role="note">
+        <strong>Primeira turma, em estágio antecipado:</strong> a entrada é por conversa — Direct <strong>@papelossauro</strong> ou e-mail — enquanto o checkout é liberado. <strong>Nada é cobrado antes disso.</strong>
+      </div>
     </div>
 
     <figure class="hero-art" style="margin:0 auto">
@@ -478,7 +508,7 @@
   <section id="como-funciona">
     <div class="sec-head">
       <h2>Como funciona</h2>
-      <p>Do link divulgado até a data reservada na sua agenda, em quatro passos.</p>
+      <p>Do link divulgado até a data reservada, com a ficha organizada, em quatro passos.</p>
     </div>
     <ol class="steps">
       <li class="step">
@@ -499,7 +529,7 @@
       <li class="step">
         <span class="num" aria-hidden="true">4</span>
         <h3>Você confere e reserva</h3>
-        <p>O sinal cai no Pix direto na sua conta. Você confere no banco, confirma e a ficha fica separada na agenda.</p>
+        <p>O sinal cai no Pix direto na sua conta. Você confere no banco, confirma e a ficha fica organizada para produzir.</p>
       </li>
     </ol>
   </section>
@@ -507,54 +537,90 @@
   <section id="demonstracao" aria-label="Demonstração do fluxo de pedido da cliente">
     <div class="demo">
       <div class="txt">
-        <span class="example-tag">Demonstração com dados de exemplo</span>
+        <span class="example-tag">Demonstração · dados de exemplo</span>
         <h2>Veja como a cliente pede</h2>
-        <p>É assim que o pedido chega para a cliente no celular: ela escolhe as opções do <strong>seu cardápio</strong>, vê o valor e paga o sinal no Pix.</p>
-        <p>Os dados da demonstração são <strong>só um exemplo</strong> para mostrar o fluxo. Nenhum pedido é feito nesta página, e na sua página de pedidos entram seus tamanhos, sabores, temas e preços.</p>
+        <p>Toque nas opções como sua cliente faria: <strong>o resumo, o total e o sinal atualizam na hora</strong>, e a ficha logo abaixo mostra <strong>o mesmo exemplo, com os mesmos dados</strong>. Nenhum pedido ou pagamento é feito aqui; na sua página, entram seu cardápio e seus preços.</p>
         <div class="demo-steps" role="group" aria-label="Etapas da demonstração">
           <button type="button" data-demo="0" aria-pressed="true">1. Tamanho</button>
           <button type="button" data-demo="1" aria-pressed="false">2. Sabor</button>
           <button type="button" data-demo="2" aria-pressed="false">3. Tema e data</button>
           <button type="button" data-demo="3" aria-pressed="false">4. Valor e sinal</button>
         </div>
+        <noscript><p style="margin-top:16px"><strong>Sem JavaScript, esta demonstração é apenas uma ilustração</strong> e as opções não atualizam o resumo.</p></noscript>
       </div>
       <div class="phone" aria-label="Celular com a demonstração do pedido, dados de exemplo">
         <div class="phone-screen">
+          <div class="demo-panels">
           <div class="demo-panel" data-panel="0">
             <p class="shop">Exemplo · Pedidos</p>
             <h3>Qual o tamanho do bolo?</h3>
             <p class="group">Tipo</p>
-            <div class="opts"><span class="sel">Aniversário</span><span>Casamento</span><span>Mesversário</span></div>
+            <div class="opts" role="group" aria-label="Tipo de bolo">
+              <button type="button" data-group="tipo" data-label="Aniversário" data-price="0" aria-pressed="true">Aniversário</button>
+              <button type="button" data-group="tipo" data-label="Casamento" data-price="0" aria-pressed="false">Casamento</button>
+              <button type="button" data-group="tipo" data-label="Mesversário" data-price="0" aria-pressed="false">Mesversário</button>
+            </div>
             <p class="group">Tamanho</p>
-            <div class="opts"><span>10 fatias</span><span class="sel">20 fatias</span><span>30 fatias</span></div>
+            <div class="opts" role="group" aria-label="Tamanho do bolo">
+              <button type="button" data-group="tamanho" data-label="10 fatias" data-price="100" aria-pressed="false">10 fatias · R$ 100</button>
+              <button type="button" data-group="tamanho" data-label="20 fatias" data-price="180" aria-pressed="true">20 fatias · R$ 180</button>
+              <button type="button" data-group="tamanho" data-label="30 fatias" data-price="250" aria-pressed="false">30 fatias · R$ 250</button>
+            </div>
           </div>
           <div class="demo-panel" data-panel="1" hidden>
             <p class="shop">Exemplo · Pedidos</p>
             <h3>Massa e recheio</h3>
             <p class="group">Massa</p>
-            <div class="opts"><span class="sel">Chocolate</span><span>Baunilha</span><span>Red velvet</span></div>
+            <div class="opts" role="group" aria-label="Massa">
+              <button type="button" data-group="massa" data-label="Chocolate" data-price="0" aria-pressed="true">Chocolate</button>
+              <button type="button" data-group="massa" data-label="Baunilha" data-price="0" aria-pressed="false">Baunilha</button>
+              <button type="button" data-group="massa" data-label="Red velvet" data-price="20" aria-pressed="false">Red velvet · +R$ 20</button>
+            </div>
             <p class="group">Recheio</p>
-            <div class="opts"><span class="sel">Brigadeiro</span><span>Ninho</span><span>Morango</span></div>
+            <div class="opts" role="group" aria-label="Recheio">
+              <button type="button" data-group="recheio" data-label="Brigadeiro" data-price="0" aria-pressed="true">Brigadeiro</button>
+              <button type="button" data-group="recheio" data-label="Ninho" data-price="15" aria-pressed="false">Ninho · +R$ 15</button>
+              <button type="button" data-group="recheio" data-label="Morango" data-price="25" aria-pressed="false">Morango · +R$ 25</button>
+            </div>
           </div>
           <div class="demo-panel" data-panel="2" hidden>
             <p class="shop">Exemplo · Pedidos</p>
             <h3>Tema, data e entrega</h3>
             <p class="group">Tema</p>
-            <div class="opts"><span class="sel">Jardim</span><span>Praia</span><span>Espaço</span></div>
+            <div class="opts" role="group" aria-label="Tema">
+              <button type="button" data-group="tema" data-label="Jardim" data-price="0" aria-pressed="true">Jardim</button>
+              <button type="button" data-group="tema" data-label="Praia" data-price="0" aria-pressed="false">Praia</button>
+              <button type="button" data-group="tema" data-label="Espaço" data-price="0" aria-pressed="false">Espaço</button>
+            </div>
             <p class="group">Data</p>
-            <div class="opts"><span class="sel">Sábado, à tarde</span></div>
+            <div class="opts" role="group" aria-label="Data">
+              <button type="button" data-group="data" data-label="Sexta, à tarde" data-price="0" aria-pressed="false">Sexta, à tarde</button>
+              <button type="button" data-group="data" data-label="Sábado, de manhã" data-price="0" aria-pressed="false">Sábado, de manhã</button>
+              <button type="button" data-group="data" data-label="Sábado, à tarde" data-price="0" aria-pressed="true">Sábado, à tarde</button>
+            </div>
             <p class="group">Como recebe</p>
-            <div class="opts"><span class="sel">Retirada no ateliê</span><span>Entrega</span></div>
+            <div class="opts" role="group" aria-label="Entrega ou retirada">
+              <button type="button" data-group="entrega" data-label="Retirada no ateliê" data-price="0" aria-pressed="true">Retirada no ateliê</button>
+              <button type="button" data-group="entrega" data-label="Entrega" data-price="20" aria-pressed="false">Entrega · +R$ 20</button>
+            </div>
           </div>
           <div class="demo-panel" data-panel="3" hidden>
             <p class="shop">Exemplo · Resumo</p>
             <h3>Valor e sinal</h3>
-            <div class="row"><span>Bolo</span><span>Aniversário · 20 fatias</span></div>
-            <div class="row"><span>Sabor</span><span>Chocolate com brigadeiro</span></div>
-            <div class="row money"><span>Total estimado</span><span>R$ 180</span></div>
-            <div class="row money"><span>Sinal para reservar</span><span>R$ 90</span></div>
-            <p class="pix-note">Na sua página de pedidos, aqui aparece <strong>sua chave Pix</strong>. A data fica reservada depois que você confere o pagamento.</p>
+            <div class="row"><span>Bolo</span><span id="sum-bolo">Aniversário · 20 fatias</span></div>
+            <div class="row"><span>Sabor</span><span id="sum-sabor">Chocolate com brigadeiro</span></div>
+            <div class="row"><span>Tema e data</span><span id="sum-tema-data">Jardim · Sábado, à tarde</span></div>
+            <div class="row"><span>Como recebe</span><span id="sum-entrega">Retirada no ateliê</span></div>
+            <div class="row money"><span>Total estimado</span><span id="sum-total">R$ 180</span></div>
+            <div class="row money"><span>Sinal para reservar</span><span id="sum-sinal">R$ 90</span></div>
+            <p class="pix-note">Na sua página de pedidos, aqui aparece <strong>sua chave Pix</strong> e a data fica reservada depois que você confere o pagamento. Nesta demonstração, <strong>não há pagamento nem pedido real</strong>.</p>
           </div>
+          </div>
+          <div class="live-summary" aria-live="polite">
+            <span><span class="lab">Total estimado (exemplo)</span><span class="val" id="live-total">R$ 180</span></span>
+            <span><span class="lab">Sinal para reservar</span><span class="val" id="live-sinal">R$ 90</span></span>
+          </div>
+          <button type="button" class="demo-continue" id="demo-continue">Continuar</button>
         </div>
       </div>
     </div>
@@ -564,22 +630,22 @@
     <div class="ficha">
       <div class="txt">
         <h2>Tudo da encomenda num lugar só</h2>
-        <p>Em vez de procurar sabor, tema e horário espalhados na conversa, você abre uma <strong>ficha pronta</strong> para conferir o sinal e produzir.</p>
+        <p>É <strong>o mesmo exemplo da demonstração acima</strong>, já organizado: em vez de procurar sabor, tema e horário espalhados na conversa, você abre a ficha pronta para conferir o sinal e produzir.</p>
         <p>As fotos de referência continuam combinadas pelo WhatsApp, como já funciona hoje.</p>
       </div>
       <div class="ticket" aria-label="Exemplo ilustrativo de ficha de encomenda">
         <h3>Ficha da encomenda</h3>
         <ul>
-          <li><span>Bolo</span><span>Aniversário · 20 fatias</span></li>
-          <li><span>Massa e recheio</span><span>Chocolate com brigadeiro</span></li>
-          <li><span>Tema</span><span>Jardim</span></li>
-          <li><span>Data</span><span>Sábado, à tarde</span></li>
-          <li><span>Entrega</span><span>Retirada no ateliê</span></li>
-          <li class="money"><span>Total estimado</span><span>R$ 180</span></li>
-          <li class="money"><span>Sinal</span><span>R$ 90</span></li>
+          <li><span>Bolo</span><span id="ficha-bolo">Aniversário · 20 fatias</span></li>
+          <li><span>Massa e recheio</span><span id="ficha-sabor">Chocolate com brigadeiro</span></li>
+          <li><span>Tema</span><span id="ficha-tema">Jardim</span></li>
+          <li><span>Data</span><span id="ficha-data">Sábado, à tarde</span></li>
+          <li><span>Entrega</span><span id="ficha-entrega">Retirada no ateliê</span></li>
+          <li class="money"><span>Total estimado</span><span id="ficha-total">R$ 180</span></li>
+          <li class="money"><span>Sinal</span><span id="ficha-sinal">R$ 90</span></li>
           <li class="status"><span>Status</span><span class="status-pill">Aguardando conferência do Pix</span></li>
         </ul>
-        <p class="hint">Exemplo ilustrativo, não é um pedido real. Os itens e valores são os da sua página de pedidos, com tamanho em fatias ou em kg, como você preferir. Depois da sua conferência, o status vira data reservada.</p>
+        <p class="hint">Exemplo ilustrativo, montado com as escolhas da demonstração acima — não é um pedido real. Na sua página, entram seus itens e preços, com tamanho em fatias ou em kg. Depois da sua conferência, o status vira data reservada.</p>
       </div>
     </div>
   </section>
@@ -590,21 +656,21 @@
         <h2>Quem faz o Pedidinho</h2>
         <p class="sig">Papelossauro</p>
       </div>
-      <p>A <strong>Papelossauro</strong> trabalha com papelaria personalizada de festas e conhece a rotina de encomenda feita sob medida: conversa longa, detalhe solto e agenda apertada no fim de semana. No Pedidinho, a cliente informa os detalhes pelo link e você confere a ficha antes de reservar a data.</p>
+      <p>A <strong>Papelossauro</strong> é uma papelaria personalizada — é daí que vêm o dinu e o capricho com festa. O Pedidinho foi criado para organizar encomendas a partir do cardápio que você já usa: cada pedido chega numa ficha organizada para conferir antes de reservar a data. Quem entende do bolo é você; a Papelossauro cuida da ferramenta.</p>
     </div>
   </section>
 
   <section id="plano">
     <div class="sec-head">
       <h2>Plano da turma fundadora</h2>
-      <p>Estamos na primeira turma: a montagem é feita junto com você, uma página por vez, e o checkout ainda está sendo liberado. Por isso a entrada começa por uma conversa.</p>
+      <p>Nesta fase inicial, a <strong>montagem é acompanhada</strong>: montamos sua página junto com você, uma por vez, conferindo cardápio, preços e regras antes da entrega.</p>
     </div>
     <div class="plan">
       <div class="plan-main">
         <p class="tag">Turma fundadora</p>
         <p class="price">R$ 99 <small>por 3 meses</small></p>
-        <p class="once">Pagamento único no Pix.</p>
-        <p>Os 3 meses começam a contar na <strong>entrega da página pronta para uso</strong>, e a montagem já está incluída. Depois, renovar é escolha sua: <strong>R$ 39,90/mês</strong>, sem cobrança automática.</p>
+        <p class="once">Pagamento único de R$ 99 via Pix, pelo checkout da AbacatePay quando ele for liberado.</p>
+        <p>Os 3 meses começam a contar na <strong>entrega da página pronta para uso</strong>.</p>
         <div class="ctas">
           <a class="btn btn-pink" href="https://ig.me/m/papelossauro" target="_blank" rel="noopener">Chamar no Direct @papelossauro
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
@@ -620,17 +686,16 @@
         <ol class="next-steps">
           <li><span class="n" aria-hidden="true">1</span><span><strong>Chame no Direct ou por e-mail</strong> e conte um pouco da sua loja: cidade, Instagram e como você recebe pedidos hoje.</span></li>
           <li><span class="n" aria-hidden="true">2</span><span><strong>Conversamos e confirmamos</strong> se o Pedidinho faz sentido para a sua rotina. Você envia cardápio, preços, regras e a chave Pix do sinal.</span></li>
-          <li><span class="n" aria-hidden="true">3</span><span><strong>Pagamento só com o checkout liberado.</strong> Nada é cobrado antes disso. Com o envio completo, sua página fica pronta em <strong>até 3 dias úteis</strong>.</span></li>
+          <li><span class="n" aria-hidden="true">3</span><span><strong>Pagamento só com o checkout liberado.</strong> Nada é cobrado antes disso.</span></li>
         </ol>
-        <p class="plan-foot">O botão de e-mail já abre a mensagem preenchida; se preferir, copie o endereço e escreva do seu jeito.</p>
       </div>
       <div class="plan-side">
         <h3>O que está incluído</h3>
         <ul>
-          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Página de pedidos montada e personalizada</strong>, com cardápio, tamanhos em fatias ou kg, recheios e regras configurados junto, em <strong>até 3 dias úteis</strong> após você enviar as informações completas.</span></li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Página de pedidos personalizada</strong>, com cardápio, tamanhos em fatias ou kg, recheios e regras, entregue em <strong>até 3 dias úteis</strong> após você enviar as informações completas.</span></li>
           <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Link de pedidos guiado</strong> para divulgar no WhatsApp e no Instagram.</span></li>
           <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Valor estimado e sinal</strong> calculados na tela da cliente.</span></li>
-          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Garantia de 7 dias</strong> contando da entrega da página pronta para uso. Se não fizer sentido, o valor pago é devolvido em até 7 dias corridos após a confirmação do pedido de reembolso.</span></li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Garantia de 7 dias</strong> contando da entrega da página pronta para uso. Se não fizer sentido, o valor pago é devolvido.</span></li>
           <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Kit de divulgação</strong> liberado após o período de garantia, com modelos de stories e status, legendas prontas e um texto para apresentar o link às clientes.</span></li>
           <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Renovação opcional</strong> de R$ 39,90/mês após os 3 meses, sem cobrança automática.</span></li>
         </ul>
@@ -646,15 +711,15 @@
     <div class="faq">
       <details>
         <summary>Em quanto tempo minha página de pedidos fica pronta?</summary>
-        <p>Em <strong>até 3 dias úteis</strong> depois que chegam completos seu cardápio, preços, regras e a chave Pix do sinal. Você confere tudo antes de divulgar o link. É na entrega da página pronta para uso que começam os <strong>3 meses</strong> do plano e os <strong>7 dias de garantia</strong>.</p>
+        <p>Em <strong>até 3 dias úteis</strong> depois que chegam completos seu cardápio, preços, regras e a chave Pix do sinal. Você confere tudo antes de divulgar o link.</p>
       </details>
       <details>
         <summary>O que eu preciso enviar para montar?</summary>
-        <p>O que você já combina no WhatsApp hoje: cardápio com tipos de bolo, tamanhos, massas e recheios, preços, regras do sinal e prazo mínimo, formas de entrega ou retirada e a chave Pix que recebe o sinal.</p>
+        <p>Você <strong>não precisa criar tudo do zero</strong>: a montagem é assistida, a partir do cardápio que você já usa hoje. É só enviar tipos de bolo, tamanhos, massas e recheios, preços, regras do sinal e prazo mínimo, formas de entrega ou retirada e a chave Pix que recebe o sinal.</p>
       </details>
       <details>
         <summary>Como pago a turma fundadora?</summary>
-        <p>São <strong>R$ 99 uma única vez</strong> pelos 3 primeiros meses, pagos no Pix pelo checkout da <strong>AbacatePay</strong>, nossa processadora de pagamentos. Enquanto o checkout é liberado, a entrada é combinada pelo contato, no Direct <strong>@papelossauro</strong> ou por e-mail, sem cobrança antes da liberação.</p>
+        <p>Pelo checkout, quando ele for liberado — o valor e a forma de pagamento estão explicados no plano acima. Enquanto isso, a entrada é combinada por conversa, no Direct <strong>@papelossauro</strong> ou por e-mail, sem cobrança antes da liberação.</p>
       </details>
       <details>
         <summary>Como peço reembolso na garantia?</summary>
@@ -662,15 +727,11 @@
       </details>
       <details>
         <summary>E se eu não quiser renovar depois dos 3 meses?</summary>
-        <p>Nada é cobrado sem seu aceite. A renovação é <strong>opcional, por R$ 39,90/mês</strong>. Se você não renovar, o acesso termina ao fim dos 3 meses e o link deixa de receber pedidos novos. As encomendas já reservadas seguem combinadas direto entre você e suas clientes.</p>
+        <p>Nada é cobrado sem seu aceite. Se você não renovar, o acesso termina ao fim dos 3 meses e o link deixa de receber pedidos novos. As encomendas já reservadas seguem combinadas direto entre você e suas clientes.</p>
       </details>
       <details>
-        <summary>É um robô no meu WhatsApp?</summary>
-        <p>Não. <strong>Não é robô e não mexe no seu número.</strong> Nesta primeira fase, o Pedidinho é só um link guiado para você divulgar na bio, no status e nas conversas. As fotos de referência continuam combinadas pelo WhatsApp.</p>
-      </details>
-      <details>
-        <summary>O que vem no kit de divulgação?</summary>
-        <p>Depois do período de garantia, você recebe modelos de stories e status, legendas prontas e um texto de apresentação para usar no Instagram e no WhatsApp.</p>
+        <summary>Preciso mudar meu WhatsApp?</summary>
+        <p>Não precisa. Seu número e suas conversas continuam do seu jeito: o Pedidinho é só um link para divulgar na bio, no status e nas conversas, e as fotos de referência você segue combinando pelo WhatsApp, como já faz hoje.</p>
       </details>
       <details>
         <summary>O sinal da cliente passa pelo Pedidinho?</summary>
@@ -711,8 +772,9 @@
         <ol>
           <li>O Pedidinho é um software de pedidos guiados para boleiras e pequenos negócios de festas, de responsabilidade da <strong>Papelossauro</strong>, CNPJ <strong>69.822.730/0001-74</strong>.</li>
           <li>O plano da turma fundadora custa <strong>R$ 99 por 3 meses</strong>, em pagamento único via Pix processado pela <strong>AbacatePay</strong>, e inclui a montagem e a personalização da página de pedidos. Enquanto o checkout é liberado, a entrada é combinada pelo contato (Direct do Instagram @papelossauro ou e-mail), sem cobrança antes da liberação. Nesta primeira fase, o Pedidinho é um <strong>link de pedidos guiado</strong>, divulgado pela boleira na bio, no status e nas conversas.</li>
-          <li>Há <strong>7 dias de garantia</strong> contando da <strong>entrega da página pronta para uso</strong>: se o Pedidinho não fizer sentido para você, o valor pago é devolvido. O reembolso é pedido pelo e-mail de contato dentro desse prazo, informando nome e data da entrega, e é pago em <strong>até 7 dias corridos</strong> após a confirmação do pedido, pelo mesmo meio de pagamento quando possível. Após o período de garantia, é liberado o bônus <strong>kit de divulgação</strong>, com modelos de stories e status, legendas prontas e um texto para apresentar o link às clientes.</li>
-          <li>A montagem da página de pedidos é assistida e entregue em <strong>até 3 dias úteis</strong> após o recebimento completo das informações (cardápio, preços, regras e chave Pix do sinal). Os <strong>3 meses</strong> do plano e os <strong>7 dias de garantia</strong> começam a contar na entrega da página pronta para uso. Cabe a você conferir cardápio, preços e regras configurados antes de divulgar o link.</li>
+          <li>Há <strong>7 dias de garantia</strong> contando da <strong>entrega da página pronta para uso</strong>: se o Pedidinho não fizer sentido para você, o valor pago é devolvido. O reembolso é pedido pelo e-mail de contato dentro desse prazo, informando nome e data da entrega, e é pago em <strong>até 7 dias corridos</strong> após a confirmação do pedido, pelo mesmo meio de pagamento quando possível. Após o período de garantia, é liberado o bônus <strong>kit de divulgação</strong>.</li>
+          <li>A montagem da página de pedidos é assistida, a partir do cardápio que você já usa, e entregue em <strong>até 3 dias úteis</strong> após o recebimento completo das informações (cardápio, preços, regras e chave Pix do sinal). Os <strong>3 meses</strong> do plano começam a contar na entrega da página pronta para uso.</li>
+          <li>É <strong>responsabilidade de quem contrata conferir o cardápio, os preços e as regras</strong> configurados na página de pedidos <strong>antes de divulgar o link</strong>, e avisar a Papelossauro se algo precisar de ajuste. Preços e regras divulgados sem essa conferência são de responsabilidade de quem contrata.</li>
           <li>Depois dos 3 meses, a renovação é <strong>opcional, por R$ 39,90/mês</strong>. Nada é cobrado sem aceite prévio; sem renovação, o acesso termina ao fim do período contratado e o link deixa de receber pedidos novos.</li>
           <li>O Pedidinho organiza os pedidos; a produção, a entrega e o atendimento das encomendas são responsabilidade da boleira.</li>
           <li>O sinal das encomendas é pago pela cliente final <strong>direto para você</strong>, pelo meio que você indicar (Pix). A data só é reservada depois que você confere o pagamento.</li>
@@ -783,20 +845,73 @@
     link.addEventListener('click', function () { openLegal(link.getAttribute('href').slice(1)); });
   });
 
-  /* Demonstração do fluxo da cliente: troca a tela do celular. */
+  /* Demonstração do fluxo da cliente: opções clicáveis atualizam resumo, total e sinal. */
   var demoBtns = document.querySelectorAll('[data-demo]');
   var demoPanels = document.querySelectorAll('[data-panel]');
+  var demoContinue = document.getElementById('demo-continue');
+  var demoStep = 0;
+  var continueLabels = ['Continuar', 'Continuar', 'Ver valor e sinal', 'Voltar ao início'];
+  function showStep(step) {
+    demoStep = step;
+    Array.prototype.forEach.call(demoBtns, function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-demo') === String(step) ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(demoPanels, function (panel) {
+      panel.hidden = panel.getAttribute('data-panel') !== String(step);
+    });
+    if (demoContinue) demoContinue.textContent = continueLabels[step];
+  }
   Array.prototype.forEach.call(demoBtns, function (btn) {
+    btn.addEventListener('click', function () { showStep(parseInt(btn.getAttribute('data-demo'), 10)); });
+  });
+  if (demoContinue) {
+    demoContinue.addEventListener('click', function () { showStep(demoStep >= 3 ? 0 : demoStep + 1); });
+  }
+  function brl(value) {
+    if (Math.round(value) === value) return 'R$ ' + value;
+    return 'R$ ' + value.toFixed(2).replace('.', ',');
+  }
+  function setText(id, text) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = text;
+  }
+  function updateDemo() {
+    var chosen = {};
+    var total = 0;
+    Array.prototype.forEach.call(document.querySelectorAll('.opts button[aria-pressed="true"]'), function (btn) {
+      chosen[btn.getAttribute('data-group')] = btn.getAttribute('data-label');
+      total += parseFloat(btn.getAttribute('data-price')) || 0;
+    });
+    var sinal = total / 2;
+    var bolo = chosen.tipo + ' \u00b7 ' + chosen.tamanho;
+    var sabor = chosen.massa + ' com ' + chosen.recheio.toLowerCase();
+    setText('live-total', brl(total));
+    setText('live-sinal', brl(sinal));
+    setText('sum-bolo', bolo);
+    setText('sum-sabor', sabor);
+    setText('sum-tema-data', chosen.tema + ' \u00b7 ' + chosen.data);
+    setText('sum-entrega', chosen.entrega);
+    setText('sum-total', brl(total));
+    setText('sum-sinal', brl(sinal));
+    setText('ficha-bolo', bolo);
+    setText('ficha-sabor', sabor);
+    setText('ficha-tema', chosen.tema);
+    setText('ficha-data', chosen.data);
+    setText('ficha-entrega', chosen.entrega);
+    setText('ficha-total', brl(total));
+    setText('ficha-sinal', brl(sinal));
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.opts button'), function (btn) {
     btn.addEventListener('click', function () {
-      var target = btn.getAttribute('data-demo');
-      Array.prototype.forEach.call(demoBtns, function (b) {
+      var group = btn.getAttribute('data-group');
+      Array.prototype.forEach.call(document.querySelectorAll('.opts button[data-group="' + group + '"]'), function (b) {
         b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
       });
-      Array.prototype.forEach.call(demoPanels, function (panel) {
-        panel.hidden = panel.getAttribute('data-panel') !== target;
-      });
+      updateDemo();
     });
   });
+  showStep(0);
+  updateDemo();
 
   var btns = document.querySelectorAll('.copy-email');
   function done(btn) {
