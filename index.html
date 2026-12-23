@@ -540,7 +540,7 @@
       <div class="txt">
         <span class="example-tag">Demonstração · dados de exemplo</span>
         <h2>Veja como a cliente pede</h2>
-        <p>Toque nas opções como sua cliente faria — <strong>tamanho, massa, recheio, tema, data e entrega são opções tocáveis</strong> — e <strong>o resumo, o total e o sinal atualizam na hora</strong>, e a ficha logo abaixo mostra <strong>o mesmo exemplo, com os mesmos dados</strong>. Nenhum pedido ou pagamento é feito aqui; na sua página, entram seu cardápio e seus preços.</p>
+        <p>Toque nas opções como sua cliente faria — <strong>tamanho, massa, recheio, tema, data e entrega são opções tocáveis</strong> — e <strong>o resumo, o total e o sinal atualizam na hora</strong>. A ficha logo abaixo mostra <strong>o mesmo exemplo, com os mesmos dados</strong>. Nenhum pedido ou pagamento é feito aqui; na sua página, entram seu cardápio e seus preços.</p>
         <div class="demo-steps" role="group" aria-label="Etapas da demonstração">
           <button type="button" data-demo="0" aria-pressed="true">1. Tamanho</button>
           <button type="button" data-demo="1" aria-pressed="false">2. Massa e recheio</button>
@@ -621,7 +621,7 @@
             <span><span class="lab">Total estimado (exemplo)</span><span class="val" id="live-total">R$ 180</span></span>
             <span><span class="lab">Sinal para reservar</span><span class="val" id="live-sinal">R$ 90</span></span>
           </div>
-          <button type="button" class="demo-continue" id="demo-continue">Continuar</button>
+          <button type="button" class="demo-continue" id="demo-continue">Ver resumo do exemplo</button>
         </div>
       </div>
     </div>
@@ -792,7 +792,7 @@
         <p class="updated">Última atualização: 22 de dezembro de 2026</p>
         <ol>
           <li>São coletados apenas os dados necessários para montar e organizar pedidos: nome, contato e detalhes da encomenda.</li>
-          <li>Dados pessoais <strong>não são vendidos</strong>. O compartilhamento acontece apenas com os serviços necessários para o Pedidinho funcionar: a <strong>AbacatePay</strong>, que processa o pagamento do plano e trata os dados de pagamento segundo a política dela, os serviços de hospedagem da página e da página de pedidos e o contador de visitas descrito abaixo.</li>
+          <li>Dados pessoais <strong>não são vendidos</strong>. O compartilhamento acontece apenas com os serviços necessários para o Pedidinho funcionar: a <strong>AbacatePay</strong>, que processa o pagamento do plano e trata os dados de pagamento segundo a política dela, os serviços de hospedagem da página e da página de pedidos, o <strong>WhatsApp</strong>, canal por onde a ficha organizada chega à boleira nesta fase, e o contador de visitas descrito abaixo.</li>
           <li>Esta página usa o <strong>GoatCounter</strong> para contar visitas de forma leve e agregada, sem cookies de rastreamento e sem identificar visitantes. Ele recebe apenas dados técnicos da visita (página acessada, origem do acesso, navegador e país aproximado) para gerar estatísticas de visitação, sem venda de dados e sem uso para publicidade.</li>
           <li>Quando uma encomenda envolve <strong>nome ou idade de criança</strong> (por exemplo, para o tema ou o topo do bolo), coletamos só o necessário para produzir o pedido, sem usar essa informação para nenhuma outra finalidade. É possível pedir a exclusão pelo contato abaixo.</li>
           <li>Os dados são guardados enquanto a página de pedidos estiver ativa e pelo tempo necessário para organizar os pedidos e cumprir obrigações legais. Encerrado esse período, ou a pedido da pessoa titular, os dados são excluídos, salvo o que a lei obrigar a guardar.</li>
@@ -855,7 +855,7 @@
   var demoPanels = document.querySelectorAll('[data-panel]');
   var demoContinue = document.getElementById('demo-continue');
   var demoStep = 0;
-  var continueLabels = ['Continuar', 'Continuar', 'Ver valor e sinal', 'Voltar ao início'];
+  var continueLabels = ['Ver resumo do exemplo', 'Ver resumo do exemplo', 'Ver valor e sinal', 'Voltar ao início'];
   function showStep(step) {
     demoStep = step;
     Array.prototype.forEach.call(demoBtns, function (b) {
