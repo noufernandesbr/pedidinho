@@ -187,6 +187,64 @@
   }
   .ticket .hint{margin-top:16px;font-size:.88rem;color:var(--ink-mute);font-weight:700}
 
+  /* demonstração do fluxo da cliente */
+  .demo{
+    display:grid;grid-template-columns:1fr .85fr;gap:48px;align-items:center;
+    background:var(--paper);border:2px solid var(--pink-soft);border-radius:32px;padding:46px;
+  }
+  .demo h2{font-size:clamp(1.95rem,4vw,2.65rem)}
+  .demo .txt p{color:var(--ink-soft);margin-top:14px;font-size:1.05rem}
+  .demo .txt p strong{color:var(--choco)}
+  .demo .example-tag{
+    display:inline-block;font-weight:900;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--mint-deep);background:var(--mint-pale);border:1.5px solid var(--mint);
+    padding:5px 13px;border-radius:999px;margin-bottom:16px;
+  }
+  .demo-steps{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+  .demo-steps button{
+    font:inherit;font-weight:900;font-size:.94rem;cursor:pointer;min-height:46px;
+    padding:10px 17px;border-radius:999px;border:2px solid var(--line);
+    background:var(--cream);color:var(--choco);
+  }
+  .demo-steps button:hover{border-color:var(--pink-soft);color:var(--pink-deep)}
+  .demo-steps button[aria-pressed="true"]{background:var(--pink-deep);border-color:var(--pink-deep);color:#fff}
+  .demo-steps button:focus-visible{outline:3px solid var(--mint-deep);outline-offset:3px}
+  .phone{
+    max-width:330px;width:100%;margin:0 auto;background:var(--choco);border-radius:40px;
+    padding:14px;box-shadow:0 22px 44px rgba(93,45,24,.22);
+  }
+  .phone-screen{background:var(--cream);border-radius:29px;padding:24px 22px 26px;min-height:430px}
+  .phone-screen .shop{font-weight:900;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mint-deep)}
+  .phone-screen h3{font-size:1.45rem;margin:8px 0 18px}
+  .phone-screen .group{font-weight:900;color:var(--choco-2);font-size:.92rem;margin:16px 0 9px}
+  .phone-screen .group:first-of-type{margin-top:0}
+  .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .opts span{
+    font-weight:800;font-size:.93rem;padding:8px 14px;border-radius:999px;
+    border:1.5px solid var(--line);background:var(--paper);color:var(--ink-soft);
+  }
+  .opts span.sel{background:var(--pink-pale);border-color:var(--pink);color:var(--pink-deep)}
+  .phone-screen .row{
+    display:flex;justify-content:space-between;gap:16px;padding:11px 0;
+    border-bottom:2px dashed #f3d7c4;font-size:.98rem;
+  }
+  .phone-screen .row span:first-child{color:var(--ink-mute);font-weight:700}
+  .phone-screen .row span:last-child{font-weight:900;color:var(--choco-2);text-align:right}
+  .phone-screen .row.money span:last-child{color:var(--pink-deep);font-size:1.08rem}
+  .phone-screen .pix-note{margin-top:16px;color:var(--ink-soft);font-size:.95rem}
+  .phone-screen .pix-note strong{color:var(--choco)}
+  .demo-panel[hidden]{display:none}
+
+  /* próximo passo no plano */
+  .next-steps{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:next}
+  .next-steps li{display:flex;gap:13px;color:var(--ink-soft);font-size:.99rem}
+  .next-steps li strong{color:var(--choco)}
+  .next-steps .n{
+    flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+    background:var(--paper);border:2px solid var(--pink-soft);color:var(--pink-deep);
+    font-family:"DM Serif Display",Georgia,serif;font-size:.98rem;margin-top:1px;
+  }
+
   /* quem faz */
   .maker{
     display:grid;grid-template-columns:1fr 1.4fr;gap:36px;align-items:start;
@@ -307,6 +365,7 @@
     .hero{grid-template-columns:1fr;gap:54px;padding:26px 0 62px}
     .hero-art{max-width:360px}
     .ficha{grid-template-columns:1fr;padding:34px 26px;gap:32px}
+    .demo{grid-template-columns:1fr;padding:34px 26px;gap:32px}
     .plan{grid-template-columns:1fr}
     .plan-main,.plan-side{padding:34px 28px}
     .plan-side{border-top:2px dashed var(--line)}
@@ -382,16 +441,16 @@
 
   <div class="hero">
     <div>
-      <p class="kicker"><span class="dot" aria-hidden="true"></span>Turma fundadora para boleiras</p>
-      <h1>Sua encomenda chega <span class="script">anotada</span></h1>
-      <p class="lede">Você coloca o link na bio do Instagram e no WhatsApp. Sua cliente escolhe tamanho, massa, recheio, tema e data pelo celular, vê o valor estimado e o sinal, e paga o sinal no <strong>Pix direto na sua conta</strong>. A data só fica reservada depois que você confere o pagamento. <strong>Não é robô e não mexe no seu número.</strong></p>
+      <p class="kicker"><span class="dot" aria-hidden="true"></span>Primeira turma para boleiras</p>
+      <h1>Um link de <span class="script">pedidos</span> para boleiras</h1>
+      <p class="lede">Você divulga o link no Instagram e no WhatsApp. A cliente escolhe tamanho, massa, recheio, tema e data, vê o valor estimado e paga o sinal no <strong>Pix direto para você</strong>. A data fica reservada depois da sua conferência.</p>
       <div class="ctas">
         <a class="btn btn-pink" href="#plano">Ver o plano
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
         </a>
-        <a class="btn btn-ghost" href="#como-funciona">Como funciona</a>
+        <a class="btn btn-ghost" href="#demonstracao">Ver a demonstração</a>
       </div>
-      <p class="facts"><span>R$ 99 por 3 meses</span><span class="sep" aria-hidden="true">·</span><span>lojinha montada incluída</span><span class="sep" aria-hidden="true">·</span><span>garantia de 7 dias da entrega</span></p>
+      <p class="facts"><span>R$ 99 por 3 meses</span><span class="sep" aria-hidden="true">·</span><span>montagem incluída</span><span class="sep" aria-hidden="true">·</span><span>garantia de 7 dias da entrega</span></p>
     </div>
 
     <figure class="hero-art" style="margin:0 auto">
@@ -401,11 +460,11 @@
       <span class="selo" aria-hidden="true">
         <svg class="ring" viewBox="0 0 120 120">
           <defs><path id="selo-circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
-          <text><textPath href="#selo-circ">Pedidinho · pedidos guiados · com amor ·</textPath></text>
+          <text><textPath href="#selo-circ">Pedidinho · pedidos guiados · Papelossauro ·</textPath></text>
         </svg>
         <span class="center">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16"/><path d="M5 21v-6.5C5 13 6.5 12 8 12h8c1.5 0 3 1 3 2.5V21"/><path d="M5 15.5c1.2 1.4 2.6 1.4 3.8 0 1.2 1.4 2.6 1.4 3.9 0 1.2 1.4 2.6 1.4 3.8 0 1 .9 1.9 1.2 2.5.8"/><path d="M12 12V8.5"/><path d="M12 5.2c.9-1 .9-2.2 0-3.2-.9 1-.9 2.2 0 3.2Z"/></svg>
-          <span>feito com amor</span>
+          <span>turma fundadora</span>
         </span>
       </span>
     </figure>
@@ -445,11 +504,67 @@
     </ol>
   </section>
 
+  <section id="demonstracao" aria-label="Demonstração do fluxo de pedido da cliente">
+    <div class="demo">
+      <div class="txt">
+        <span class="example-tag">Demonstração com dados de exemplo</span>
+        <h2>Veja como a cliente pede</h2>
+        <p>É assim que o pedido chega para a cliente no celular: ela escolhe as opções do <strong>seu cardápio</strong>, vê o valor e paga o sinal no Pix.</p>
+        <p>Os dados da demonstração são <strong>só um exemplo</strong> para mostrar o fluxo. Nenhum pedido é feito nesta página, e na sua página de pedidos entram seus tamanhos, sabores, temas e preços.</p>
+        <div class="demo-steps" role="group" aria-label="Etapas da demonstração">
+          <button type="button" data-demo="0" aria-pressed="true">1. Tamanho</button>
+          <button type="button" data-demo="1" aria-pressed="false">2. Sabor</button>
+          <button type="button" data-demo="2" aria-pressed="false">3. Tema e data</button>
+          <button type="button" data-demo="3" aria-pressed="false">4. Valor e sinal</button>
+        </div>
+      </div>
+      <div class="phone" aria-label="Celular com a demonstração do pedido, dados de exemplo">
+        <div class="phone-screen">
+          <div class="demo-panel" data-panel="0">
+            <p class="shop">Exemplo · Pedidos</p>
+            <h3>Qual o tamanho do bolo?</h3>
+            <p class="group">Tipo</p>
+            <div class="opts"><span class="sel">Aniversário</span><span>Casamento</span><span>Mesversário</span></div>
+            <p class="group">Tamanho</p>
+            <div class="opts"><span>10 fatias</span><span class="sel">20 fatias</span><span>30 fatias</span></div>
+          </div>
+          <div class="demo-panel" data-panel="1" hidden>
+            <p class="shop">Exemplo · Pedidos</p>
+            <h3>Massa e recheio</h3>
+            <p class="group">Massa</p>
+            <div class="opts"><span class="sel">Chocolate</span><span>Baunilha</span><span>Red velvet</span></div>
+            <p class="group">Recheio</p>
+            <div class="opts"><span class="sel">Brigadeiro</span><span>Ninho</span><span>Morango</span></div>
+          </div>
+          <div class="demo-panel" data-panel="2" hidden>
+            <p class="shop">Exemplo · Pedidos</p>
+            <h3>Tema, data e entrega</h3>
+            <p class="group">Tema</p>
+            <div class="opts"><span class="sel">Jardim</span><span>Praia</span><span>Espaço</span></div>
+            <p class="group">Data</p>
+            <div class="opts"><span class="sel">Sábado, à tarde</span></div>
+            <p class="group">Como recebe</p>
+            <div class="opts"><span class="sel">Retirada no ateliê</span><span>Entrega</span></div>
+          </div>
+          <div class="demo-panel" data-panel="3" hidden>
+            <p class="shop">Exemplo · Resumo</p>
+            <h3>Valor e sinal</h3>
+            <div class="row"><span>Bolo</span><span>Aniversário · 20 fatias</span></div>
+            <div class="row"><span>Sabor</span><span>Chocolate com brigadeiro</span></div>
+            <div class="row money"><span>Total estimado</span><span>R$ 180</span></div>
+            <div class="row money"><span>Sinal para reservar</span><span>R$ 90</span></div>
+            <p class="pix-note">Na sua página de pedidos, aqui aparece <strong>sua chave Pix</strong>. A data fica reservada depois que você confere o pagamento.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section aria-label="Exemplo de ficha de encomenda">
     <div class="ficha">
       <div class="txt">
         <h2>Tudo da encomenda num lugar só</h2>
-        <p>Em vez de procurar sabor, tema e horário espalhados na conversa, você abre uma <strong>ficha pronta</strong> para conferir o sinal e produzir com calma.</p>
+        <p>Em vez de procurar sabor, tema e horário espalhados na conversa, você abre uma <strong>ficha pronta</strong> para conferir o sinal e produzir.</p>
         <p>As fotos de referência continuam combinadas pelo WhatsApp, como já funciona hoje.</p>
       </div>
       <div class="ticket" aria-label="Exemplo ilustrativo de ficha de encomenda">
@@ -457,14 +572,14 @@
         <ul>
           <li><span>Bolo</span><span>Aniversário · 20 fatias</span></li>
           <li><span>Massa e recheio</span><span>Chocolate com brigadeiro</span></li>
-          <li><span>Tema</span><span>Dinu fofo</span></li>
+          <li><span>Tema</span><span>Jardim</span></li>
           <li><span>Data</span><span>Sábado, à tarde</span></li>
           <li><span>Entrega</span><span>Retirada no ateliê</span></li>
           <li class="money"><span>Total estimado</span><span>R$ 180</span></li>
           <li class="money"><span>Sinal</span><span>R$ 90</span></li>
           <li class="status"><span>Status</span><span class="status-pill">Aguardando conferência do Pix</span></li>
         </ul>
-        <p class="hint">Exemplo ilustrativo, não é um pedido real. Os itens e valores são os da sua lojinha, com tamanho em fatias ou em kg, como você preferir. Depois da sua conferência, o status vira data reservada.</p>
+        <p class="hint">Exemplo ilustrativo, não é um pedido real. Os itens e valores são os da sua página de pedidos, com tamanho em fatias ou em kg, como você preferir. Depois da sua conferência, o status vira data reservada.</p>
       </div>
     </div>
   </section>
@@ -475,26 +590,26 @@
         <h2>Quem faz o Pedidinho</h2>
         <p class="sig">Papelossauro</p>
       </div>
-      <p>A <strong>Papelossauro</strong> trabalha com papelaria personalizada de festas e conhece a rotina de encomenda feita sob medida: conversa longa, detalhe solto e agenda apertada no fim de semana. O Pedidinho nasceu dessa rotina, para deixar a parte do pedido mais leve sem tirar o jeito humano do seu atendimento.</p>
+      <p>A <strong>Papelossauro</strong> trabalha com papelaria personalizada de festas e conhece a rotina de encomenda feita sob medida: conversa longa, detalhe solto e agenda apertada no fim de semana. No Pedidinho, a cliente informa os detalhes pelo link e você confere a ficha antes de reservar a data.</p>
     </div>
   </section>
 
   <section id="plano">
     <div class="sec-head">
       <h2>Plano da turma fundadora</h2>
-      <p>Para as primeiras boleiras entrarem com a lojinha montada junto, sem mensalidade escondida.</p>
+      <p>Estamos na primeira turma: a montagem é feita junto com você, uma página por vez, e o checkout ainda está sendo liberado. Por isso a entrada começa por uma conversa.</p>
     </div>
     <div class="plan">
       <div class="plan-main">
         <p class="tag">Turma fundadora</p>
         <p class="price">R$ 99 <small>por 3 meses</small></p>
         <p class="once">Pagamento único no Pix.</p>
-        <p>Os 3 meses começam a contar na <strong>entrega da lojinha pronta para uso</strong>, e a montagem já está incluída. Depois, renovar é escolha sua: <strong>R$ 39,90/mês</strong>, sem cobrança automática.</p>
+        <p>Os 3 meses começam a contar na <strong>entrega da página pronta para uso</strong>, e a montagem já está incluída. Depois, renovar é escolha sua: <strong>R$ 39,90/mês</strong>, sem cobrança automática.</p>
         <div class="ctas">
           <a class="btn btn-pink" href="https://ig.me/m/papelossauro" target="_blank" rel="noopener">Chamar no Direct @papelossauro
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
           </a>
-          <a class="btn btn-ghost" href="mailto:papelariapapelossauro@gmail.com?subject=Quero%20entrar%20na%20turma%20fundadora%20do%20Pedidinho&amp;body=Oi%2C%20Papelossauro!%20Quero%20entrar%20na%20turma%20fundadora%20do%20Pedidinho%20(R%24%2099%20por%203%20meses).%0A%0ANome%20da%20lojinha%3A%0ACidade%3A%0AInstagram%20da%20lojinha%3A%0AWhatsApp%20para%20contato%3A%0A%0AAguardo%20retorno.">Quero entrar por e-mail
+          <a class="btn btn-ghost" href="mailto:papelariapapelossauro@gmail.com?subject=Quero%20entrar%20na%20turma%20fundadora%20do%20Pedidinho&amp;body=Oi%2C%20Papelossauro!%20Quero%20entrar%20na%20turma%20fundadora%20do%20Pedidinho%20(R%24%2099%20por%203%20meses).%0A%0ANome%20da%20loja%3A%0ACidade%3A%0AInstagram%20da%20loja%3A%0AWhatsApp%20para%20contato%3A%0A%0AAguardo%20retorno.">Quero entrar por e-mail
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
           </a>
           <button class="btn btn-ghost copy-email" type="button" data-email="papelariapapelossauro@gmail.com" aria-live="polite">
@@ -502,15 +617,20 @@
             <span class="copy-label">Copiar e-mail</span>
           </button>
         </div>
-        <p class="plan-foot">A entrada é combinada pelo contato, no Direct ou por e-mail, enquanto o checkout é liberado. Sem cobrança antes da liberação. O botão de e-mail já abre a mensagem preenchida; se preferir, copie o endereço e escreva do seu jeito.</p>
+        <ol class="next-steps">
+          <li><span class="n" aria-hidden="true">1</span><span><strong>Chame no Direct ou por e-mail</strong> e conte um pouco da sua loja: cidade, Instagram e como você recebe pedidos hoje.</span></li>
+          <li><span class="n" aria-hidden="true">2</span><span><strong>Conversamos e confirmamos</strong> se o Pedidinho faz sentido para a sua rotina. Você envia cardápio, preços, regras e a chave Pix do sinal.</span></li>
+          <li><span class="n" aria-hidden="true">3</span><span><strong>Pagamento só com o checkout liberado.</strong> Nada é cobrado antes disso. Com o envio completo, sua página fica pronta em <strong>até 3 dias úteis</strong>.</span></li>
+        </ol>
+        <p class="plan-foot">O botão de e-mail já abre a mensagem preenchida; se preferir, copie o endereço e escreva do seu jeito.</p>
       </div>
       <div class="plan-side">
         <h3>O que está incluído</h3>
         <ul>
-          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Lojinha montada e personalizada</strong>, com cardápio, tamanhos em fatias ou kg, recheios e regras configurados junto, em <strong>até 3 dias úteis</strong> após você enviar as informações completas.</span></li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Página de pedidos montada e personalizada</strong>, com cardápio, tamanhos em fatias ou kg, recheios e regras configurados junto, em <strong>até 3 dias úteis</strong> após você enviar as informações completas.</span></li>
           <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Link de pedidos guiado</strong> para divulgar no WhatsApp e no Instagram.</span></li>
           <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Valor estimado e sinal</strong> calculados na tela da cliente.</span></li>
-          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Garantia de 7 dias</strong> contando da entrega da lojinha pronta para uso. Se não fizer sentido, o valor pago é devolvido em até 7 dias corridos após a confirmação do pedido de reembolso.</span></li>
+          <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Garantia de 7 dias</strong> contando da entrega da página pronta para uso. Se não fizer sentido, o valor pago é devolvido em até 7 dias corridos após a confirmação do pedido de reembolso.</span></li>
           <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Kit de divulgação</strong> liberado após o período de garantia, com modelos de stories e status, legendas prontas e um texto para apresentar o link às clientes.</span></li>
           <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><strong>Renovação opcional</strong> de R$ 39,90/mês após os 3 meses, sem cobrança automática.</span></li>
         </ul>
@@ -521,12 +641,12 @@
   <section id="duvidas">
     <div class="sec-head">
       <h2>Dúvidas frequentes</h2>
-      <p>O essencial antes de entrar na turma fundadora, sem letra miúda escondida.</p>
+      <p>Preço, prazo, garantia e pagamento, explicados antes de você entrar.</p>
     </div>
     <div class="faq">
       <details>
-        <summary>Em quanto tempo minha lojinha fica pronta?</summary>
-        <p>Em <strong>até 3 dias úteis</strong> depois que chegam completos seu cardápio, preços, regras e a chave Pix do sinal. Você confere tudo antes de divulgar o link. É na entrega da lojinha pronta para uso que começam os <strong>3 meses</strong> do plano e os <strong>7 dias de garantia</strong>.</p>
+        <summary>Em quanto tempo minha página de pedidos fica pronta?</summary>
+        <p>Em <strong>até 3 dias úteis</strong> depois que chegam completos seu cardápio, preços, regras e a chave Pix do sinal. Você confere tudo antes de divulgar o link. É na entrega da página pronta para uso que começam os <strong>3 meses</strong> do plano e os <strong>7 dias de garantia</strong>.</p>
       </details>
       <details>
         <summary>O que eu preciso enviar para montar?</summary>
@@ -538,7 +658,7 @@
       </details>
       <details>
         <summary>Como peço reembolso na garantia?</summary>
-        <p>Dentro dos <strong>7 dias de garantia</strong>, contados da entrega da lojinha pronta para uso, escreva para <a href="mailto:papelariapapelossauro@gmail.com?subject=Reembolso%20da%20garantia%20do%20Pedidinho">papelariapapelossauro@gmail.com</a> com seu nome e a data da entrega. O valor é devolvido em <strong>até 7 dias corridos</strong> após a confirmação do pedido, pelo mesmo meio de pagamento quando possível, sem precisar justificar.</p>
+        <p>Dentro dos <strong>7 dias de garantia</strong>, contados da entrega da página pronta para uso, escreva para <a href="mailto:papelariapapelossauro@gmail.com?subject=Reembolso%20da%20garantia%20do%20Pedidinho">papelariapapelossauro@gmail.com</a> com seu nome e a data da entrega. O valor é devolvido em <strong>até 7 dias corridos</strong> após a confirmação do pedido, pelo mesmo meio de pagamento quando possível, sem precisar justificar.</p>
       </details>
       <details>
         <summary>E se eu não quiser renovar depois dos 3 meses?</summary>
@@ -563,7 +683,7 @@
     <div class="contact">
       <div>
         <h2>Falar com a Papelossauro</h2>
-        <p>Dúvidas sobre o Pedidinho, a turma fundadora ou a montagem da lojinha? Chama no Direct do Instagram <strong>@papelossauro</strong> ou escreve por e-mail.</p>
+        <p>Dúvidas sobre o Pedidinho, a turma fundadora ou a montagem da página de pedidos? Chama no Direct do Instagram <strong>@papelossauro</strong> ou escreve por e-mail.</p>
         <p class="addr"><a href="mailto:papelariapapelossauro@gmail.com">papelariapapelossauro@gmail.com</a> · <a href="https://www.instagram.com/papelossauro/" target="_blank" rel="noopener">@papelossauro</a></p>
       </div>
       <div class="ctas">
@@ -590,9 +710,9 @@
         <p class="updated">Última atualização: 22 de dezembro de 2026</p>
         <ol>
           <li>O Pedidinho é um software de pedidos guiados para boleiras e pequenos negócios de festas, de responsabilidade da <strong>Papelossauro</strong>, CNPJ <strong>69.822.730/0001-74</strong>.</li>
-          <li>O plano da turma fundadora custa <strong>R$ 99 por 3 meses</strong>, em pagamento único via Pix processado pela <strong>AbacatePay</strong>, e inclui a montagem e a personalização da lojinha de pedidos. Enquanto o checkout é liberado, a entrada é combinada pelo contato (Direct do Instagram @papelossauro ou e-mail), sem cobrança antes da liberação. Nesta primeira fase, o Pedidinho é um <strong>link de pedidos guiado</strong>: não é robô e não acessa nem altera o número de WhatsApp da boleira.</li>
-          <li>Há <strong>7 dias de garantia</strong> contando da <strong>entrega da lojinha pronta para uso</strong>: se o Pedidinho não fizer sentido para você, o valor pago é devolvido. O reembolso é pedido pelo e-mail de contato dentro desse prazo, informando nome e data da entrega, e é pago em <strong>até 7 dias corridos</strong> após a confirmação do pedido, pelo mesmo meio de pagamento quando possível. Após o período de garantia, é liberado o bônus <strong>kit de divulgação</strong>, com modelos de stories e status, legendas prontas e um texto para apresentar o link às clientes.</li>
-          <li>A montagem da lojinha é assistida e entregue em <strong>até 3 dias úteis</strong> após o recebimento completo das informações (cardápio, preços, regras e chave Pix do sinal). Os <strong>3 meses</strong> do plano e os <strong>7 dias de garantia</strong> começam a contar na entrega da lojinha pronta para uso. Cabe a você conferir cardápio, preços e regras configurados antes de divulgar o link.</li>
+          <li>O plano da turma fundadora custa <strong>R$ 99 por 3 meses</strong>, em pagamento único via Pix processado pela <strong>AbacatePay</strong>, e inclui a montagem e a personalização da página de pedidos. Enquanto o checkout é liberado, a entrada é combinada pelo contato (Direct do Instagram @papelossauro ou e-mail), sem cobrança antes da liberação. Nesta primeira fase, o Pedidinho é um <strong>link de pedidos guiado</strong>, divulgado pela boleira na bio, no status e nas conversas.</li>
+          <li>Há <strong>7 dias de garantia</strong> contando da <strong>entrega da página pronta para uso</strong>: se o Pedidinho não fizer sentido para você, o valor pago é devolvido. O reembolso é pedido pelo e-mail de contato dentro desse prazo, informando nome e data da entrega, e é pago em <strong>até 7 dias corridos</strong> após a confirmação do pedido, pelo mesmo meio de pagamento quando possível. Após o período de garantia, é liberado o bônus <strong>kit de divulgação</strong>, com modelos de stories e status, legendas prontas e um texto para apresentar o link às clientes.</li>
+          <li>A montagem da página de pedidos é assistida e entregue em <strong>até 3 dias úteis</strong> após o recebimento completo das informações (cardápio, preços, regras e chave Pix do sinal). Os <strong>3 meses</strong> do plano e os <strong>7 dias de garantia</strong> começam a contar na entrega da página pronta para uso. Cabe a você conferir cardápio, preços e regras configurados antes de divulgar o link.</li>
           <li>Depois dos 3 meses, a renovação é <strong>opcional, por R$ 39,90/mês</strong>. Nada é cobrado sem aceite prévio; sem renovação, o acesso termina ao fim do período contratado e o link deixa de receber pedidos novos.</li>
           <li>O Pedidinho organiza os pedidos; a produção, a entrega e o atendimento das encomendas são responsabilidade da boleira.</li>
           <li>O sinal das encomendas é pago pela cliente final <strong>direto para você</strong>, pelo meio que você indicar (Pix). A data só é reservada depois que você confere o pagamento.</li>
@@ -605,11 +725,11 @@
         <p class="updated">Última atualização: 22 de dezembro de 2026</p>
         <ol>
           <li>São coletados apenas os dados necessários para montar e organizar pedidos: nome, contato e detalhes da encomenda.</li>
-          <li>Dados pessoais <strong>não são vendidos</strong>. O compartilhamento acontece apenas com os serviços necessários para o Pedidinho funcionar: a <strong>AbacatePay</strong>, que processa o pagamento do plano e trata os dados de pagamento segundo a política dela, os serviços de hospedagem da página e da lojinha e o contador de visitas descrito abaixo.</li>
+          <li>Dados pessoais <strong>não são vendidos</strong>. O compartilhamento acontece apenas com os serviços necessários para o Pedidinho funcionar: a <strong>AbacatePay</strong>, que processa o pagamento do plano e trata os dados de pagamento segundo a política dela, os serviços de hospedagem da página e da página de pedidos e o contador de visitas descrito abaixo.</li>
           <li>Esta página usa o <strong>GoatCounter</strong> para contar visitas de forma leve e agregada, sem cookies de rastreamento e sem identificar visitantes. Ele recebe apenas dados técnicos da visita (página acessada, origem do acesso, navegador e país aproximado) para gerar estatísticas de visitação, sem venda de dados e sem uso para publicidade.</li>
           <li>Quando uma encomenda envolve <strong>nome ou idade de criança</strong> (por exemplo, para o tema ou o topo do bolo), coletamos só o necessário para produzir o pedido, sem usar essa informação para nenhuma outra finalidade. É possível pedir a exclusão pelo contato abaixo.</li>
-          <li>Os dados são guardados enquanto a lojinha estiver ativa e pelo tempo necessário para organizar os pedidos e cumprir obrigações legais. Encerrado esse período, ou a pedido da pessoa titular, os dados são excluídos, salvo o que a lei obrigar a guardar.</li>
-          <li>As mensagens enviadas pelo e-mail de contato e pelo Direct do Instagram <strong>@papelossauro</strong> são usadas apenas para responder à mensagem e combinar a entrada, a montagem e o suporte da lojinha.</li>
+          <li>Os dados são guardados enquanto a página de pedidos estiver ativa e pelo tempo necessário para organizar os pedidos e cumprir obrigações legais. Encerrado esse período, ou a pedido da pessoa titular, os dados são excluídos, salvo o que a lei obrigar a guardar.</li>
+          <li>As mensagens enviadas pelo e-mail de contato e pelo Direct do Instagram <strong>@papelossauro</strong> são usadas apenas para responder à mensagem e combinar a entrada, a montagem e o suporte da página de pedidos.</li>
           <li>Fotos de referência das encomendas são combinadas pelo WhatsApp, sem armazenamento de arquivos no Pedidinho nesta fase.</li>
           <li>É possível pedir acesso, correção ou exclusão de dados pelo contato: <a href="mailto:papelariapapelossauro@gmail.com">papelariapapelossauro@gmail.com</a>.</li>
           <li>Responsável: <strong>Papelossauro</strong>, CNPJ <strong>69.822.730/0001-74</strong>.</li>
@@ -625,7 +745,7 @@
     <div class="foot-grid">
       <div>
         <p class="fbrand">Pedi<em>dinho</em></p>
-        <p class="ftag">por Papelossauro, com amor jurássico</p>
+        <p class="ftag">por Papelossauro</p>
         <p>Link de pedidos guiado para boleiras e confeiteiras.</p>
         <p><a href="mailto:papelariapapelossauro@gmail.com">papelariapapelossauro@gmail.com</a> · <a href="https://www.instagram.com/papelossauro/" target="_blank" rel="noopener">@papelossauro</a></p>
       </div>
@@ -661,6 +781,21 @@
   openFromHash();
   Array.prototype.forEach.call(document.querySelectorAll('a[href="#termos"], a[href="#privacidade"]'), function (link) {
     link.addEventListener('click', function () { openLegal(link.getAttribute('href').slice(1)); });
+  });
+
+  /* Demonstração do fluxo da cliente: troca a tela do celular. */
+  var demoBtns = document.querySelectorAll('[data-demo]');
+  var demoPanels = document.querySelectorAll('[data-panel]');
+  Array.prototype.forEach.call(demoBtns, function (btn) {
+    btn.addEventListener('click', function () {
+      var target = btn.getAttribute('data-demo');
+      Array.prototype.forEach.call(demoBtns, function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      Array.prototype.forEach.call(demoPanels, function (panel) {
+        panel.hidden = panel.getAttribute('data-panel') !== target;
+      });
+    });
   });
 
   var btns = document.querySelectorAll('.copy-email');
