@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fortibera — forte e livre</title><meta name="description" content="Seu pedido, no seu ritmo. Organização que protege seu tempo e autoria, pra vender por encomenda do seu jeito.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;600;800&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--bord:#5B2333;--rosa:#E94F7A;--soft:#FADDE6;--off:#FBF3F0;--graf:#3A2E30;--cream:#FFF9F5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--off);color:var(--graf);font-family:Inter,Arial,sans-serif;overflow-x:hidden}
+a{color:inherit}.top{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,5vw,64px);font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--bord)}
+.top nav{display:flex;gap:22px}.top nav a{text-decoration:none}
+.hero{position:relative;padding:clamp(28px,6vw,76px) clamp(20px,6vw,84px) 90px;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,6vw,80px);align-items:center;background:radial-gradient(circle at 88% 12%,#fff 0 90px,transparent 91px),linear-gradient(180deg,#FDE9EF,var(--off))}
+.selo{width:92px;height:92px;border-radius:50%;background:var(--bord);color:var(--cream);display:grid;place-items:center;font:700 58px Fraunces,Georgia,serif;position:relative;transform:rotate(-4deg)}
+.selo:after{content:"";position:absolute;left:6px;right:6px;top:54px;height:13px;border-radius:999px;background:var(--rosa);transform:rotate(-9deg)}
+.script{font-family:"Pinyon Script",cursive;font-size:clamp(38px,6vw,64px);color:var(--rosa);line-height:.9;margin:22px 0 0}
+h1{font:700 clamp(58px,10vw,118px)/.92 Fraunces,Georgia,serif;letter-spacing:.015em;color:var(--bord);margin:4px 0 18px}
+.lead{font:italic 500 clamp(25px,3.4vw,38px)/1.2 Fraunces,Georgia,serif;color:var(--bord);max-width:620px}
+.sub{font-size:17px;line-height:1.65;max-width:560px}
+.cta{display:inline-block;margin-top:22px;background:var(--bord);color:white;text-decoration:none;font-weight:800;padding:17px 28px;border-radius:999px}
+.cta:hover{background:var(--rosa)}
+.stage{display:inline-block;margin-top:18px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--bord);border-bottom:3px solid var(--soft)}
+.polaroid{background:white;padding:18px 18px 26px;transform:rotate(2.5deg);box-shadow:0 24px 60px #5b233326;max-width:430px;justify-self:center;width:100%}
+.polaroid .photo{background:linear-gradient(160deg,var(--soft),#fff 55%,#F6C6D4);min-height:340px;padding:26px;position:relative;overflow:hidden}
+.polaroid .photo:before{content:"✿";position:absolute;right:18px;top:10px;font-size:74px;color:#fff;opacity:.8}
+.polaroid h2{font:700 34px/1.05 Fraunces,Georgia,serif;color:var(--bord);margin:8px 0}
+.polaroid p{line-height:1.55}.chip{display:inline-block;background:white;border:1px solid var(--soft);border-radius:999px;padding:8px 12px;margin:4px 2px;font-size:13px;font-weight:700;color:var(--bord)}
+.polaroid figcaption{font-family:"Pinyon Script",cursive;font-size:34px;color:var(--bord);text-align:center;margin-top:14px}
+.wave{height:54px;background:var(--off);border-radius:50% 50% 0 0/100% 100% 0 0;margin-top:-42px;position:relative}
+section{padding:clamp(48px,7vw,90px) clamp(20px,6vw,84px)}
+.links{background:var(--bord);color:var(--cream);border-radius:42px;margin:0 clamp(14px,3vw,40px);padding:clamp(34px,6vw,64px)}
+.links h2,.how h2,.faq h2{font:700 clamp(38px,6vw,64px)/1.02 Fraunces,Georgia,serif;margin:0 0 14px}
+.links p{max-width:620px;line-height:1.65;color:#F7DCE3}
+.linkgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:30px}
+.linkgrid a,.soon{text-decoration:none;background:var(--cream);color:var(--bord);font-weight:800;padding:20px 22px;border-radius:20px;display:flex;justify-content:space-between;gap:16px}
+.soon{opacity:.62}.soon small{font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:36px;border-top:1px solid #E9CBD3}
+.step{padding:28px 26px 8px 0}.step b{font:700 52px Fraunces,Georgia,serif;color:var(--rosa)}.step h3{font:700 25px Fraunces,Georgia,serif;color:var(--bord)}.step p{line-height:1.65}
+.faq{background:#FDE9EF}.faq details{border-bottom:1px solid #E9CBD3;padding:20px 0}.faq summary{cursor:pointer;font:700 22px Fraunces,Georgia,serif;color:var(--bord)}.faq p{line-height:1.65;max-width:760px}
+footer{padding:42px clamp(20px,6vw,84px) 56px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:#7A6A6E;font-size:14px}
+footer .sign{font-family:"Pinyon Script",cursive;font-size:42px;color:var(--bord)}
+@media(max-width:760px){.top nav{display:none}.hero{grid-template-columns:1fr;padding-top:24px}.polaroid{transform:rotate(1.5deg)}.linkgrid,.steps{grid-template-columns:1fr}.step{border-bottom:1px solid #E9CBD3;padding-bottom:22px}h1{font-size:64px}}
+</style></head><body>
+<header class="top"><span>Fortibera</span><nav><a href="#links">Links</a><a href="#como">Como ajuda</a><a href="#duvidas">Dúvidas</a></nav><span>Forte e livre</span></header>
+<main>
+<div class="hero"><div>
+<div class="selo" aria-label="Selo Fortibera">F</div>
+<p class="script">forte e livre</p><h1>FORTIBERA</h1>
+<p class="lead">Seu pedido, no seu ritmo.</p>
+<p class="sub">Organização que protege seu tempo e autoria, pra vender por encomenda do seu jeito. O cliente pede com calma, você confere no seu tempo e só confirma quando estiver tudo certo.</p>
+<a class="cta" href="#links">Ver os links</a><br><span class="stage">Em construção, com carinho</span>
+</div>
+<figure class="polaroid"><div class="photo"><span class="chip">Exemplo ilustrativo</span><h2>Pedido chegando organizado</h2><p>Nome, data, tamanho e detalhes no mesmo lugar, sem depender de conversa perdida no WhatsApp.</p><span class="chip">Data</span><span class="chip">Detalhes</span><span class="chip">Sinal</span><p><strong>Você confere antes de confirmar.</strong></p></div><figcaption>seu ritmo, suas regras</figcaption></figure>
+</div><div class="wave"></div>
+<section class="links" id="links"><h2>Links da bio</h2><p>Um cantinho só pra encontrar a Fortibera. A ferramenta ainda está em construção, então alguns links entram aos poucos.</p>
+<div class="linkgrid">
+<a href="https://instagram.com/fortibera">Instagram <span>@fortibera ↗</span></a>
+<a href="#como">Conhecer a ideia <span>↓</span></a>
+<span class="soon">Facebook <small>em breve</small></span>
+<span class="soon">YouTube <small>em breve</small></span>
+</div></section>
+<section class="how" id="como"><h2>Como a Fortibera ajuda</h2><p class="sub">Pra quem vende por encomenda e quer parar de organizar pedido na cabeça, no caderno e em conversa espalhada.</p>
+<div class="steps">
+<article class="step"><b>1</b><h3>O cliente pede guiado</h3><p>Um link simples pergunta o que você precisa saber, na ordem certa, sem você repetir as mesmas perguntas o dia todo.</p></article>
+<article class="step"><b>2</b><h3>Você confere com calma</h3><p>O pedido chega organizado pra você olhar data, detalhes e sinal antes de aceitar. Nada entra na sua agenda sem seu ok.</p></article>
+<article class="step"><b>3</b><h3>Seu tempo fica protegido</h3><p>Regras claras desde o começo ajudam a evitar encomenda de última hora, dúvida repetida e vaga segurada sem compromisso.</p></article>
+</div></section>
+<section class="faq" id="duvidas"><h2>Dúvidas de quem está começando</h2>
+<details><summary>Preciso mudar meu jeito de atender?</summary><p>Não. A ideia é montar a partir do que você já usa: suas perguntas, seus prazos e suas regras. A Fortibera organiza o caminho, quem decide continua sendo você.</p></details>
+<details><summary>Já está pronta pra usar?</summary><p>Ainda está em construção. Esta página é o primeiro cantinho público da Fortibera, pra você acompanhar e encontrar os links oficiais.</p></details>
+<details><summary>Serve só pra boleira?</summary><p>O primeiro olhar é pra quem faz bolo por encomenda. Depois, a mesma organização pode cuidar de outros trabalhos feitos sob encomenda.</p></details>
+</section></main>
+<footer><div><div class="sign">Fortibera</div><span>Forte e livre. Seu pedido, no seu ritmo.</span></div><span>Protótipo em construção · 2026</span></footer>
+</body></html>
