@@ -462,6 +462,16 @@
   .faq summary::after{width:38px;height:38px;border:1.5px solid var(--pink-soft);border-radius:50%;display:grid;place-items:center;color:var(--pink-deep)}
   .contact{background:var(--paper);border:2px solid var(--pink-soft);border-radius:40px}
   .contact p{color:var(--ink-soft)}
+
+  /* topo na demonstração */
+  .demo-input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);color:var(--choco);font:inherit;font-weight:700;margin-bottom:10px}
+  .demo-note{color:var(--ink-soft);font-size:.92rem;font-weight:700;margin-top:4px}
+  .phone{max-width:320px;width:100%;margin-inline:auto}
+
+  .papeleira-card{grid-column:1/-1;background:var(--paper);border:2px dashed var(--pink-soft);border-radius:28px;padding:26px 30px}
+  .papeleira-card h3{font-family:Fraunces,serif;color:var(--choco-2);font-size:1.5rem;margin-bottom:8px}
+  .papeleira-card p{color:var(--ink-soft);font-weight:700}
+  .papeleira-card .papel-linha{color:var(--choco);font-size:1.05rem;margin-top:10px}
 </style>
 <script>
 /* Contador de visitas: GoatCounter, sem cookies de rastreamento. */
@@ -629,11 +639,21 @@
               <button type="button" data-group="tema" data-label="Praia" data-price="0" aria-pressed="false">Praia</button>
               <button type="button" data-group="tema" data-label="Espaço" data-price="0" aria-pressed="false">Espaço</button>
             </div>
-            <p class="group">Data</p>
-            <div class="opts" role="group" aria-label="Data">
-              <button type="button" data-group="data" data-label="Sexta, à tarde" data-price="0" aria-pressed="false">Sexta, à tarde</button>
-              <button type="button" data-group="data" data-label="Sábado, de manhã" data-price="0" aria-pressed="false">Sábado, de manhã</button>
-              <button type="button" data-group="data" data-label="Sábado, à tarde" data-price="0" aria-pressed="true">Sábado, à tarde</button>
+            <p class="group">Vai querer topo de bolo?</p>
+            <div class="opts" role="group" aria-label="Topo de bolo">
+              <button type="button" data-group="topo" data-label="Topo extra" data-price="15" aria-pressed="true">Sim · +R$ 15</button>
+              <button type="button" data-group="topo" data-label="Sem topo" data-price="0" aria-pressed="false">Não</button>
+            </div>
+            <div id="topo-campos">
+            <input class="demo-input" id="topo-nome" type="text" value="Alice" aria-label="Nome para o topo" placeholder="Nome para o topo">
+            <input class="demo-input" id="topo-idade" type="text" value="5 anos" aria-label="Idade para o topo" placeholder="Idade, se quiser">
+            <p class="demo-note">Referência pode mandar depois no WhatsApp.</p>
+            </div>
+            <p class="group">Data da entrega</p>
+            <input class="demo-input" id="data-entrega" type="date" value="2027-01-09" aria-label="Data da entrega">
+            <div class="opts" role="group" aria-label="Período da entrega">
+              <button type="button" data-group="periodo" data-label="de manhã" data-price="0" aria-pressed="false">De manhã</button>
+              <button type="button" data-group="periodo" data-label="à tarde" data-price="0" aria-pressed="true">À tarde</button>
             </div>
             <p class="group">Como recebe</p>
             <div class="opts" role="group" aria-label="Entrega ou retirada">
@@ -646,16 +666,17 @@
             <h3>Valor e sinal</h3>
             <div class="row"><span>Bolo</span><span id="sum-bolo">Aniversário · 20 fatias</span></div>
             <div class="row"><span>Sabor</span><span id="sum-sabor">Chocolate com brigadeiro</span></div>
-            <div class="row"><span>Tema e data</span><span id="sum-tema-data">Jardim · Sábado, à tarde</span></div>
+            <div class="row"><span>Tema e data</span><span id="sum-tema-data">Jardim · Sábado, 09/01, à tarde</span></div>
+            <div class="row"><span>Topo</span><span id="sum-topo">Topo extra · Alice, 5 anos</span></div>
             <div class="row"><span>Como recebe</span><span id="sum-entrega">Retirada no ateliê</span></div>
-            <div class="row money"><span>Total estimado</span><span id="sum-total">R$ 180</span></div>
-            <div class="row money"><span>Sinal para reservar</span><span id="sum-sinal">R$ 90</span></div>
+            <div class="row money"><span>Total estimado</span><span id="sum-total">R$ 195</span></div>
+            <div class="row money"><span>Sinal para reservar</span><span id="sum-sinal">R$ 97,50</span></div>
             <p class="pix-note">Na sua página de pedidos, aqui aparece <strong>sua chave Pix</strong> e a data fica reservada depois que você confere o pagamento. Nesta demonstração, <strong>não há pagamento nem pedido real</strong>.</p>
           </div>
           </div>
           <div class="live-summary" aria-live="polite">
-            <span><span class="lab">Total estimado (exemplo)</span><span class="val" id="live-total">R$ 180</span></span>
-            <span><span class="lab">Sinal para reservar</span><span class="val" id="live-sinal">R$ 90</span></span>
+            <span><span class="lab">Total estimado (exemplo)</span><span class="val" id="live-total">R$ 195</span></span>
+            <span><span class="lab">Sinal para reservar</span><span class="val" id="live-sinal">R$ 97,50</span></span>
           </div>
           <button type="button" class="demo-continue" id="demo-continue">Ver resumo do exemplo</button>
         </div>
@@ -676,13 +697,20 @@
           <li><span>Bolo</span><span id="ficha-bolo">Aniversário · 20 fatias</span></li>
           <li><span>Massa e recheio</span><span id="ficha-sabor">Chocolate com brigadeiro</span></li>
           <li><span>Tema</span><span id="ficha-tema">Jardim</span></li>
-          <li><span>Data</span><span id="ficha-data">Sábado, à tarde</span></li>
+          <li><span>Data</span><span id="ficha-data">Sábado, 09/01, à tarde</span></li>
           <li><span>Entrega</span><span id="ficha-entrega">Retirada no ateliê</span></li>
-          <li class="money"><span>Total estimado</span><span id="ficha-total">R$ 180</span></li>
-          <li class="money"><span>Sinal</span><span id="ficha-sinal">R$ 90</span></li>
+          <li><span>Topo</span><span id="ficha-topo">Topo extra · Alice, 5 anos</span></li>
+          <li class="money"><span>Total estimado</span><span id="ficha-total">R$ 195</span></li>
+          <li class="money"><span>Sinal</span><span id="ficha-sinal">R$ 97,50</span></li>
           <li class="status"><span>Status</span><span class="status-pill">Aguardando conferência do Pix</span></li>
         </ul>
         <p class="hint">Exemplo ilustrativo, montado com as escolhas da demonstração acima — não é um pedido real. Na sua página, entram seus itens e preços, com tamanho em fatias ou em kg. Depois de conferir o Pix, você confirma a data pelo WhatsApp.</p>
+      </div>
+      <div class="papeleira-card" id="cartao-papeleira">
+        <h3>Cartãozinho pra papeleira</h3>
+        <p>Orientação prontinha pra boleira repassar sem se perder. Não faz o topo sozinho: quem confirma é gente de verdade, na mão.</p>
+        <p class="papel-linha" id="papel-linha">Tema Jardim · Alice, 5 anos · Sábado, 09/01, à tarde · Topo extra R$ 15</p>
+        <p>Status: aguardando confirmação da papeleira.</p>
       </div>
     </div>
   </section>
@@ -929,14 +957,32 @@
     setText('live-sinal', brl(sinal));
     setText('sum-bolo', bolo);
     setText('sum-sabor', sabor);
-    setText('sum-tema-data', chosen.tema + ' \u00b7 ' + chosen.data);
+    var dataInput = document.getElementById('data-entrega');
+    var dataTexto = 'Sábado, 09/01, à tarde';
+    if (dataInput && dataInput.value) {
+      var partes = dataInput.value.split('-');
+      var dataObj = new Date(Number(partes[0]), Number(partes[1]) - 1, Number(partes[2]));
+      var dias = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+      dataTexto = dias[dataObj.getDay()] + ', ' + partes[2] + '/' + partes[1] + ', ' + chosen.periodo;
+    }
+    setText('sum-tema-data', chosen.tema + ' \u00b7 ' + dataTexto);
+    var topoNome = document.getElementById('topo-nome');
+    var topoIdade = document.getElementById('topo-idade');
+    var topoTexto = chosen.topo === 'Sem topo' ? 'Sem topo' : chosen.topo + ' \u00b7 ' + (topoNome && topoNome.value ? topoNome.value : 'sem nome') + (topoIdade && topoIdade.value ? ', ' + topoIdade.value : '');
+    var topoCampos = document.getElementById('topo-campos');
+    if (topoCampos) topoCampos.hidden = chosen.topo === 'Sem topo';
+    setText('sum-topo', topoTexto);
+    setText('ficha-topo', topoTexto);
+    var cartaoPapeleira = document.getElementById('cartao-papeleira');
+    if (cartaoPapeleira) cartaoPapeleira.hidden = chosen.topo === 'Sem topo';
+    setText('papel-linha', 'Tema ' + chosen.tema + ' \u00b7 ' + (topoNome && topoNome.value ? topoNome.value : 'sem nome') + (topoIdade && topoIdade.value ? ', ' + topoIdade.value : '')  + ' \u00b7 ' + dataTexto + ' \u00b7 Topo extra R$ 15');
     setText('sum-entrega', chosen.entrega);
     setText('sum-total', brl(total));
     setText('sum-sinal', brl(sinal));
     setText('ficha-bolo', bolo);
     setText('ficha-sabor', sabor);
     setText('ficha-tema', chosen.tema);
-    setText('ficha-data', chosen.data);
+    setText('ficha-data', dataTexto);
     setText('ficha-entrega', chosen.entrega);
     setText('ficha-total', brl(total));
     setText('ficha-sinal', brl(sinal));
@@ -949,6 +995,10 @@
       });
       updateDemo();
     });
+  });
+  ['topo-nome','topo-idade','data-entrega'].forEach(function (id) {
+    var input = document.getElementById(id);
+    if (input) input.addEventListener('input', updateDemo);
   });
   showStep(0);
   updateDemo();
